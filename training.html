@@ -17,9 +17,9 @@
           extend: {
             colors: {
               primary: '#ffffff',
-              secondary: '#000000',
-              dark: '#121212',
-              light: '#E0E0E0',
+              secondary: '#38BDF8',
+              dark: '#0B1120',
+              light: '#E2E8F0',
               glass: 'rgba(255, 255, 255, 0.1)',
             },
             fontFamily: {
@@ -61,6 +61,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="css/project-pages.css" />
+    <link rel="stylesheet" href="css/mobile-nav.css" />
+    <script src="js/mobile-nav.js" defer></script>
     <style>
       .nav-link.active {
         color: #ffffff;
@@ -73,6 +76,7 @@
   </head>
 
   <body class="font-sans bg-dark text-light dark">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <!-- Navigation -->
     <nav
       class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-glass/10 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 transition-all duration-300 hidden md:flex"
@@ -119,32 +123,38 @@
             </a>
           </div>
         </div>
-      </div>
     </nav>
 
     <!-- Bottom Navigation for Mobile -->
-    <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 z-50 bg-glass/0 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 flex space-x-6 items-center md:hidden">
-      <a href="index.html#home" class="nav-link text-center p-2">
+    <nav class="mobile-dock md:hidden" aria-label="Mobile navigation">
+      <a href="index.html#home" class="nav-link text-center p-2" aria-label="Home" title="Home">
         <i class="fas fa-home text-xl"></i>
       </a>
-      <a href="index.html#about" class="nav-link text-center p-2">
+      <a href="index.html#about" class="nav-link text-center p-2" aria-label="About" title="About">
         <i class="fas fa-user text-xl"></i>
       </a>
-      <a href="index.html#experience" class="nav-link text-center p-2">
+      <a href="index.html#experience" class="nav-link text-center p-2" aria-label="Experience" title="Experience">
         <i class="fas fa-pencil-alt text-xl"></i>
       </a>
-      <a href="index.html#work" class="nav-link text-center p-2">
+      <a href="index.html#work" class="nav-link text-center p-2" aria-label="Projects" title="Projects">
         <i class="fas fa-code text-xl"></i>
       </a>
-      <a href="index.html#contact" class="nav-link text-center p-2">
+      <a href="index.html#contact" class="nav-link text-center p-2" aria-label="Contact" title="Contact">
         <i class="fas fa-envelope text-xl"></i>
       </a>
     </nav>
 
     <!-- Project Header -->
-    <header class="pt-32 pb-20 bg-glass/10 backdrop-blur-xl text-light border-t border-light/10">
-      <div class="container mx-auto px-6">
+    <header id="main-content" class="project-hero relative overflow-hidden pt-28 pb-24 text-light border-t border-light/10">
+      <div class="container mx-auto px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center animate-fade-in">
+          <nav aria-label="Breadcrumb" class="mb-6 flex items-center justify-center gap-2 text-sm text-light/60">
+            <a href="index.html#home" class="hover:text-secondary transition">Home</a>
+            <i class="fas fa-chevron-right text-[10px]" aria-hidden="true"></i>
+            <a href="index.html#work" class="hover:text-secondary transition">Projects</a>
+            <i class="fas fa-chevron-right text-[10px]" aria-hidden="true"></i>
+            <span class="text-light/90" aria-current="page">Case study</span>
+          </nav>
           <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
             Training Record Management System
           </h1>
@@ -153,6 +163,7 @@
             programs and participant records
           </p>
           <div class="flex flex-wrap justify-center gap-4">
+            <span class="px-4 py-2 bg-secondary/15 text-secondary border border-secondary/30 rounded-full text-sm font-semibold">Final Year Project</span>
             <span
               class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm"
               >Laravel</span
@@ -175,14 +186,17 @@
     </header>
 
     <!-- Project Showcase -->
-    <section class="py-16 bg-dark">
+    <section class="relative z-10 -mt-12 pb-16">
       <div class="container mx-auto px-6">
         <div
-          class="max-w-5xl mx-auto overflow-hidden rounded-xl shadow-xl animate-slide-up"
+          class="project-shot max-w-5xl mx-auto overflow-hidden rounded-2xl animate-slide-up"
         >
           <img
             src="img/trms.png"
             alt="TRMS Dashboard"
+            width="1365"
+            height="646"
+            decoding="async"
             class="w-full h-auto object-cover"
           />
         </div>
@@ -194,7 +208,7 @@
       <div class="container mx-auto px-6">
         <div class="max-w-4xl mx-auto">
           <div
-            class="bg-white rounded-xl shadow-lg overflow-hidden animate-fade-in"
+            class="project-content bg-white rounded-xl shadow-lg overflow-hidden animate-fade-in"
           >
             <!-- Overview -->
             <div class="p-8 md:p-12 border-b border-gray-200">
@@ -205,12 +219,10 @@
                 Project Overview
               </h2>
               <p class="text-gray-600 leading-relaxed">
-                The Training Record Management System (TRMS) is a robust web
-                application designed to streamline the management of training
-                programs and participant records. This platform serves as an
-                essential tool for organizations looking to enhance their
-                training processes, track employee development, and maintain
-                comprehensive records of training activities.
+                I developed the Training Record Management System (TRMS) as my
+                final-year project. The application manages training programs,
+                participant records, employee development, and role-based
+                access in one Laravel workflow.
               </p>
             </div>
 
@@ -422,8 +434,8 @@
 
           <!-- <div class="mt-12 text-center">
             <a
-              href="index.html"
-              class="inline-flex items-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition duration-300"
+              href="index.html#work"
+              class="inline-flex items-center px-6 py-3 bg-secondary text-dark rounded-full font-semibold hover:bg-sky-300 transition duration-300"
             >
               <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
             </a>
@@ -438,7 +450,7 @@
         <div class="flex flex-col md:flex-row justify-between py-12">
           <!-- Brand & About - Full width on mobile -->
           <div class="mb-8 md:mb-0 w-full md:w-auto text-center md:text-left">
-            <a href="#" class="text-2xl font-bold text-white block mb-4">
+            <a href="index.html#home" class="text-2xl font-bold text-white block mb-4">
               WAN<span class="text-primary">ADAM</span>
             </a>
             <p class="text-gray-400 max-w-md mx-auto md:mx-0 mb-6">
@@ -456,6 +468,7 @@
               <a
                 href="https://www.linkedin.com/in/wan-adam-66a37b170/"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="text-gray-400 hover:text-white transition transform hover:scale-110"
                 aria-label="LinkedIn"
               >
@@ -464,6 +477,7 @@
               <a
                 href="https://github.com/wanadam00"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="text-gray-400 hover:text-white transition transform hover:scale-110"
                 aria-label="GitHub"
               >
@@ -478,35 +492,35 @@
             <ul class="space-y-2">
               <li>
                 <a
-                  href="#home"
+                  href="index.html#home"
                   class="text-gray-400 hover:text-white transition block py-1"
                   >Home</a
                 >
               </li>
               <li>
                 <a
-                  href="#about"
+                  href="index.html#about"
                   class="text-gray-400 hover:text-white transition block py-1"
                   >About</a
                 >
               </li>
               <li>
                 <a
-                  href="#experience"
+                  href="index.html#experience"
                   class="text-gray-400 hover:text-white transition block py-1"
                   >Experience</a
                 >
               </li>
               <li>
                 <a
-                  href="#work"
+                  href="index.html#work"
                   class="text-gray-400 hover:text-white transition block py-1"
                   >Work</a
                 >
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href="index.html#contact"
                   class="text-gray-400 hover:text-white transition block py-1"
                   >Contact</a
                 >
@@ -517,7 +531,7 @@
 
         <!-- Copyright - Proper spacing for mobile -->
         <div class="border-t border-gray-800 py-6 text-center text-gray-400">
-          <p>&copy; 2025 Wan Adam. All rights reserved.</p>
+          <p>&copy; 2026 Wan Adam. Built with HTML and Tailwind CSS.</p>
         </div>
       </div>
     </footer>

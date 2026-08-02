@@ -1,0 +1,95 @@
+.mobile-dock {
+  --dock-padding: 0.5rem;
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 1rem;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+  width: min(calc(100% - 2rem), 24rem);
+  margin-inline: auto;
+  padding: var(--dock-padding);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.5rem;
+  background: rgba(15, 23, 42, 0.68);
+  box-shadow:
+    0 20px 50px rgba(2, 6, 23, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.mobile-dock::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 42%);
+}
+
+.mobile-dock .nav-indicator {
+  position: absolute;
+  top: var(--dock-padding);
+  bottom: var(--dock-padding);
+  left: 0;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.16));
+  box-shadow:
+    0 8px 22px rgba(2, 132, 199, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+}
+
+.mobile-dock .nav-link,
+.mobile-dock .nav-link.active {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  color: rgba(226, 232, 240, 0.62);
+  background: transparent;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.mobile-dock .nav-link i {
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-dock .nav-link.active {
+  color: #ffffff;
+}
+
+.mobile-dock .nav-link.active i {
+  transform: translateY(-1px) scale(1.08);
+}
+
+.mobile-dock.is-dragging .nav-indicator {
+  transition: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-dock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock .nav-indicator,
+  .mobile-dock .nav-link,
+  .mobile-dock .nav-link i {
+    transition-duration: 0.01ms !important;
+  }
+}

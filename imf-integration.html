@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -16,23 +16,23 @@
         theme: {
           extend: {
             colors: {
-              primary: '#ffffff',
-              secondary: '#000000',
-              dark: '#121212',
-              light: '#E0E0E0',
-              glass: 'rgba(255, 255, 255, 0.1)',
+              primary: "#ffffff",
+              secondary: "#38BDF8",
+              dark: "#0B1120",
+              light: "#E2E8F0",
+              glass: "rgba(255, 255, 255, 0.1)",
             },
             fontFamily: {
-              sans: ['Inter', 'sans-serif'],
+              sans: ["Inter", "sans-serif"],
             },
             animation: {
               fadeIn: {
-                '0%': { opacity: '0' },
-                '100%': { opacity: '1' },
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
               },
               slideUp: {
-                '0%': { transform: 'translateY(20px)', opacity: '0' },
-                '100%': { transform: 'translateY(0)', opacity: '1' },
+                "0%": { transform: "translateY(20px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
               },
             },
           },
@@ -47,6 +47,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="css/project-pages.css" />
+    <link rel="stylesheet" href="css/mobile-nav.css" />
+    <script src="js/mobile-nav.js" defer></script>
     <style>
       .nav-link.active {
         color: #ffffff;
@@ -59,6 +62,7 @@
   </head>
 
   <body class="font-sans bg-dark text-light dark">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <!-- Navigation -->
     <nav
       class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-glass/10 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 transition-all duration-300 hidden md:flex"
@@ -72,55 +76,143 @@
         </a>
 
         <div class="flex space-x-6">
-          <a href="index.html#home" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-            <span class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full">Home</span>
+          <a
+            href="index.html#home"
+            class="nav-link group text-light hover:text-primary transition-colors duration-300"
+          >
+            <span
+              class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
+              >Home</span
+            >
           </a>
-          <a href="index.html#about" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-            <span class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full">About</span>
+          <a
+            href="index.html#about"
+            class="nav-link group text-light hover:text-primary transition-colors duration-300"
+          >
+            <span
+              class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
+              >About</span
+            >
           </a>
-          <a href="index.html#experience" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-            <span class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full">Experience</span>
+          <a
+            href="index.html#experience"
+            class="nav-link group text-light hover:text-primary transition-colors duration-300"
+          >
+            <span
+              class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
+              >Experience</span
+            >
           </a>
-          <a href="index.html#work" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-            <span class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full">Work</span>
+          <a
+            href="index.html#work"
+            class="nav-link group text-light hover:text-primary transition-colors duration-300"
+          >
+            <span
+              class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
+              >Work</span
+            >
           </a>
-          <a href="index.html#contact" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-            <span class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full">Contact</span>
+          <a
+            href="index.html#contact"
+            class="nav-link group text-light hover:text-primary transition-colors duration-300"
+          >
+            <span
+              class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
+              >Contact</span
+            >
           </a>
         </div>
       </div>
     </nav>
 
     <!-- Bottom Navigation for Mobile -->
-    <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 z-50 bg-glass/0 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 flex space-x-6 items-center md:hidden">
-      <a href="index.html#home" class="nav-link text-center p-2"><i class="fas fa-home text-xl"></i></a>
-      <a href="index.html#about" class="nav-link text-center p-2"><i class="fas fa-user text-xl"></i></a>
-      <a href="index.html#experience" class="nav-link text-center p-2"><i class="fas fa-pencil-alt text-xl"></i></a>
-      <a href="index.html#work" class="nav-link text-center p-2"><i class="fas fa-code text-xl"></i></a>
-      <a href="index.html#contact" class="nav-link text-center p-2"><i class="fas fa-envelope text-xl"></i></a>
+    <nav
+      class="mobile-dock md:hidden"
+      aria-label="Mobile navigation"
+    >
+      <a
+        href="index.html#home"
+        class="nav-link text-center p-2"
+        aria-label="Home"
+        title="Home"
+        ><i class="fas fa-home text-xl"></i
+      ></a>
+      <a
+        href="index.html#about"
+        class="nav-link text-center p-2"
+        aria-label="About"
+        title="About"
+        ><i class="fas fa-user text-xl"></i
+      ></a>
+      <a
+        href="index.html#experience"
+        class="nav-link text-center p-2"
+        aria-label="Experience"
+        title="Experience"
+        ><i class="fas fa-pencil-alt text-xl"></i
+      ></a>
+      <a
+        href="index.html#work"
+        class="nav-link text-center p-2"
+        aria-label="Projects"
+        title="Projects"
+        ><i class="fas fa-code text-xl"></i
+      ></a>
+      <a
+        href="index.html#contact"
+        class="nav-link text-center p-2"
+        aria-label="Contact"
+        title="Contact"
+        ><i class="fas fa-envelope text-xl"></i
+      ></a>
     </nav>
 
     <!-- Project Header -->
-    <header class="pt-32 pb-20 bg-glass/10 backdrop-blur-xl text-light border-t border-light/10">
-      <div class="container mx-auto px-6">
+    <header
+      id="main-content"
+      class="project-hero relative overflow-hidden pt-28 pb-24 text-light border-t border-light/10"
+    >
+      <div class="container mx-auto px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center animate-fade-in">
+          <nav aria-label="Breadcrumb" class="mb-6 flex items-center justify-center gap-2 text-sm text-light/60">
+            <a href="index.html#home" class="hover:text-secondary transition">Home</a>
+            <i class="fas fa-chevron-right text-[10px]" aria-hidden="true"></i>
+            <a href="index.html#work" class="hover:text-secondary transition">Projects</a>
+            <i class="fas fa-chevron-right text-[10px]" aria-hidden="true"></i>
+            <span class="text-light/90" aria-current="page">Case study</span>
+          </nav>
           <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
             IMF Data Integration for GCSG Grosvenor
           </h1>
           <p class="text-xl text-white/90 mb-8">
-            Integrating IMF commodity data into a React website with live index charts
+            A freelance React integration delivering live IMF commodity index
+            charts
           </p>
           <div class="flex flex-wrap justify-center gap-4">
-            <span class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm">React</span>
-            <span class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm">IMF Data API</span>
-            <span class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm">Chart Integration</span>
-            <span class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm">Data Transformation</span>
+            <span class="px-4 py-2 bg-secondary/15 text-secondary border border-secondary/30 rounded-full text-sm font-semibold">Freelance Project</span>
+            <span
+              class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm"
+              >React</span
+            >
+            <span
+              class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm"
+              >IMF Data API</span
+            >
+            <span
+              class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm"
+              >Chart Integration</span
+            >
+            <span
+              class="px-4 py-2 bg-white/20 text-white rounded-full text-sm backdrop-blur-sm"
+              >Data Transformation</span
+            >
           </div>
           <div class="mt-8">
             <a
               href="https://gcsg-grosvenor.com"
               target="_blank"
-              class="inline-flex items-center px-6 py-3 bg-secondary text-primary rounded-full font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+              rel="noopener noreferrer"
+              class="inline-flex items-center px-6 py-3 bg-secondary text-dark rounded-full font-semibold shadow-lg hover:bg-sky-300 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
             >
               <i class="fas fa-external-link-alt mr-2"></i> Visit Client Website
             </a>
@@ -130,10 +222,19 @@
     </header>
 
     <!-- Project Showcase -->
-    <section class="py-16 bg-dark">
+    <section class="relative z-10 -mt-12 pb-16">
       <div class="container mx-auto px-6">
-        <div class="max-w-5xl mx-auto overflow-hidden rounded-xl shadow-xl animate-slide-up">
-          <img src="img/imf-data.png" alt="IMF Data Integration" class="w-full h-auto object-cover" />
+        <div
+          class="project-shot max-w-5xl mx-auto overflow-hidden rounded-2xl animate-slide-up"
+        >
+          <img
+            src="img/imf-data.png"
+            alt="IMF commodity index charts"
+            width="1901"
+            height="956"
+            decoding="async"
+            class="w-full h-auto object-cover"
+          />
         </div>
       </div>
     </section>
@@ -142,17 +243,25 @@
     <section class="py-16 bg-dark">
       <div class="container mx-auto px-6">
         <div class="max-w-4xl mx-auto">
-          <div class="bg-white rounded-xl shadow-lg overflow-hidden animate-fade-in">
+          <div
+            class="project-content bg-white rounded-xl shadow-lg overflow-hidden animate-fade-in"
+          >
             <div class="p-8 md:p-12 border-b border-gray-200">
-              <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2
+                class="text-2xl font-bold text-gray-800 mb-6 flex items-center"
+              >
                 <span class="w-4 h-4 bg-secondary rounded-full mr-3"></span>
                 Project Overview
               </h2>
               <p class="text-gray-600 leading-relaxed">
-                This work focuses on integrating IMF commodity index data into the client website
-                <strong>gcsg-grosvenor.com</strong>. The implementation displays three core indices:
-                <strong>Coal Index</strong>, <strong>Natural Gas Index</strong>, and <strong>Oil Index</strong>
-                in chart format, with clean data normalization and predictable update behavior.
+                This freelance project focused on integrating IMF commodity
+                index data into the client website
+                <strong>gcsg-grosvenor.com</strong>. The implementation displays
+                three core indices: <strong>Coal Index</strong>,
+                <strong>Natural Gas Index</strong>, and
+                <strong>Oil Index</strong>
+                in chart format, with clean data normalization and predictable
+                update behavior.
               </p>
             </div>
 
@@ -168,13 +277,16 @@
                 <div class="flex flex-col md:flex-row gap-6">
                   <div class="md:w-1/4">
                     <div class="bg-secondary/10 p-4 rounded-lg h-full">
-                      <h3 class="font-semibold text-gray-600">IMF API Integration</h3>
+                      <h3 class="font-semibold text-gray-600">
+                        IMF API Integration
+                      </h3>
                     </div>
                   </div>
                   <div class="md:w-3/4">
                     <p class="text-gray-600">
-                      Commodity index data is sourced from the IMF API and displayed on the client website
-                      in a clear chart-based interface.
+                      Commodity index data is sourced from the IMF API and
+                      displayed on the client website in a clear chart-based
+                      interface.
                     </p>
                   </div>
                 </div>
@@ -182,13 +294,15 @@
                 <div class="flex flex-col md:flex-row gap-6">
                   <div class="md:w-1/4">
                     <div class="bg-secondary/10 p-4 rounded-lg h-full">
-                      <h3 class="font-semibold text-gray-600">Combined Chart View</h3>
+                      <h3 class="font-semibold text-gray-600">
+                        Combined Chart View
+                      </h3>
                     </div>
                   </div>
                   <div class="md:w-3/4">
                     <p class="text-gray-600">
-                      A combined chart compares Oil, Natural Gas, and Coal indices in one view for
-                      quick performance comparison.
+                      A combined chart compares Oil, Natural Gas, and Coal
+                      indices in one view for quick performance comparison.
                     </p>
                   </div>
                 </div>
@@ -196,13 +310,15 @@
                 <div class="flex flex-col md:flex-row gap-6">
                   <div class="md:w-1/4">
                     <div class="bg-secondary/10 p-4 rounded-lg h-full">
-                      <h3 class="font-semibold text-gray-600">Separate Chart Views</h3>
+                      <h3 class="font-semibold text-gray-600">
+                        Separate Chart Views
+                      </h3>
                     </div>
                   </div>
                   <div class="md:w-3/4">
                     <p class="text-gray-600">
-                      Individual charts are available for each index to provide focused trend analysis
-                      without overlapping datasets.
+                      Individual charts are available for each index to provide
+                      focused trend analysis without overlapping datasets.
                     </p>
                   </div>
                 </div>
@@ -210,13 +326,15 @@
                 <div class="flex flex-col md:flex-row gap-6">
                   <div class="md:w-1/4">
                     <div class="bg-secondary/10 p-4 rounded-lg h-full">
-                      <h3 class="font-semibold text-gray-600">Dropdown Time Filters</h3>
+                      <h3 class="font-semibold text-gray-600">
+                        Dropdown Time Filters
+                      </h3>
                     </div>
                   </div>
                   <div class="md:w-3/4">
                     <p class="text-gray-600">
-                      Users can filter chart data using dropdown options for Monthly, Quarterly,
-                      and Annual timeframes.
+                      Users can filter chart data using dropdown options for
+                      Monthly, Quarterly, and Annual timeframes.
                     </p>
                   </div>
                 </div>
@@ -249,27 +367,124 @@
 
                 <div class="bg-gray-100 p-4 rounded-lg text-center">
                   <i class="fas fa-chart-line text-4xl text-green-600 mb-2"></i>
-                  <h4 class="font-semibold text-gray-700">Chart Visualization</h4>
+                  <h4 class="font-semibold text-gray-700">
+                    Chart Visualization
+                  </h4>
                 </div>
 
                 <div class="bg-gray-100 p-4 rounded-lg text-center">
-                  <i class="fas fa-exchange-alt text-4xl text-indigo-500 mb-2"></i>
+                  <i
+                    class="fas fa-exchange-alt text-4xl text-indigo-500 mb-2"
+                  ></i>
                   <h4 class="font-semibold text-gray-700">REST API</h4>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="mt-12 text-center">
+          <!-- <div class="mt-12 text-center">
             <a
               href="index.html#work"
-              class="inline-flex items-center px-6 py-3 bg-secondary text-primary rounded-full font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+              class="inline-flex items-center px-6 py-3 bg-secondary text-dark rounded-full font-semibold hover:bg-sky-300 transition duration-300"
             >
               <i class="fas fa-arrow-left mr-2"></i> Back to Projects
             </a>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>
+    <!-- Footer -->
+    <footer
+      class="bg-glass/10 backdrop-blur-xl text-light border-t border-light/10"
+    >
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between py-12">
+          <!-- Brand & About - Full width on mobile -->
+          <div class="mb-8 md:mb-0 w-full md:w-auto text-center md:text-left">
+            <a href="index.html#home" class="text-2xl font-bold text-white block mb-4">
+              WAN<span class="text-primary">ADAM</span>
+            </a>
+            <p class="text-gray-400 max-w-md mx-auto md:mx-0 mb-6">
+              Full-Stack Web Developer passionate about creating efficient,
+              scalable web applications with modern technologies and clean code.
+            </p>
+            <div class="flex space-x-4 justify-center md:justify-start">
+              <a
+                href="mailto:wanadam16@gmail.com"
+                class="text-gray-400 hover:text-white transition transform hover:scale-110"
+                aria-label="Email"
+              >
+                <i class="fas fa-envelope text-xl"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/wan-adam-66a37b170/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-gray-400 hover:text-white transition transform hover:scale-110"
+                aria-label="LinkedIn"
+              >
+                <i class="fab fa-linkedin-in text-xl"></i>
+              </a>
+              <a
+                href="https://github.com/wanadam00"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-gray-400 hover:text-white transition transform hover:scale-110"
+                aria-label="GitHub"
+              >
+                <i class="fab fa-github text-xl"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links - Centered on mobile -->
+          <div class="w-full md:w-auto text-center md:text-left">
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html#home"
+                  class="text-gray-400 hover:text-white transition block py-1"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#about"
+                  class="text-gray-400 hover:text-white transition block py-1"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#experience"
+                  class="text-gray-400 hover:text-white transition block py-1"
+                  >Experience</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#work"
+                  class="text-gray-400 hover:text-white transition block py-1"
+                  >Work</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#contact"
+                  class="text-gray-400 hover:text-white transition block py-1"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copyright - Proper spacing for mobile -->
+        <div class="border-t border-gray-800 py-6 text-center text-gray-400">
+          <p>&copy; 2026 Wan Adam. Built with HTML and Tailwind CSS.</p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

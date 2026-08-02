@@ -6,8 +6,12 @@
     <title>Wan Adam | Full-Stack Web Developer</title>
     <meta
       name="description"
-      content="Professional portfolio of Wan Adam, Full-Stack Web Developer specializing in Laravel, Vue.js, and modern web technologies."
+      content="Portfolio of Wan Adam, a Malaysia-based full-stack developer building Laravel, Vue, React, and AWS-powered business applications."
     />
+    <meta name="theme-color" content="#0b1120" />
+    <meta property="og:title" content="Wan Adam | Full-Stack Web Developer" />
+    <meta property="og:description" content="Laravel, Vue, React, and AWS projects built for real business needs." />
+    <meta property="og:type" content="website" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,9 +22,9 @@
           extend: {
             colors: {
               primary: "#FFFFFF",
-              secondary: "#000000",
-              dark: "#121212",
-              light: "#E0E0E0",
+              secondary: "#38BDF8",
+              dark: "#0B1120",
+              light: "#E2E8F0",
               glass: "rgba(255, 255, 255, 0.1)",
             },
             fontFamily: {
@@ -69,7 +73,32 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="css/mobile-nav.css" />
+    <script src="js/mobile-nav.js" defer></script>
     <style>
+      html { scroll-behavior: smooth; }
+      section { scroll-margin-top: 6rem; }
+      img { display: block; max-width: 100%; }
+      #home h1 {
+        font-size: clamp(2.25rem, 8vw, 3.75rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+      section h2 { text-wrap: balance; }
+      #work .project-card > div:first-child {
+        height: clamp(11rem, 50vw, 16rem);
+      }
+      #work .project-card h3,
+      #work .project-card p { overflow-wrap: anywhere; }
+      footer .container > .flex {
+        justify-content: center;
+        max-width: 64rem;
+        margin-inline: auto;
+        gap: 2rem clamp(3rem, 8vw, 6rem);
+      }
+      footer .container > .flex > div:first-child { margin-bottom: 0; }
       .nav-link.active {
         color: #ffffff;
         background: rgba(255, 255, 255, 0.1);
@@ -77,17 +106,65 @@
         padding: 8px 16px;
         transition: all 0.3s ease;
       }
+      :focus-visible {
+        outline: 3px solid #38bdf8;
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .scroll-animate { opacity: 1 !important; transform: none !important; }
+      }
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .project-card .project-details { flex: 1; }
+      #work .project-card > div:nth-child(2) {
+        position: static;
+        display: block;
+        flex: 1;
+        opacity: 1;
+        background: transparent;
+      }
+      #work .project-card > div:nth-child(2) > div { transform: none; }
+      @media (max-width: 767px) {
+        body { padding-bottom: 5.5rem; }
+      }
+      @media (max-width: 639px) {
+        section > .container,
+        footer > .container { padding-inline: 1.25rem; }
+        #home .container { padding-block: 5.5rem 3.5rem; }
+        #home img { width: 13rem; height: 13rem; }
+        #home p { font-size: 1rem; }
+        #about, #experience, #work, #contact { padding-block: 4rem; }
+        #about .mb-16, #work .mb-16, #contact .mb-16 { margin-bottom: 2.5rem; }
+        #contact .p-12 { padding: 1.25rem; }
+        #work .project-card > div:nth-child(2) { padding: 1.25rem; }
+        footer .container > .flex { gap: 1.75rem; }
+      }
     </style>
+    <noscript><style>.scroll-animate { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
 
   <body class="font-sans bg-dark text-light dark">
+    <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-secondary px-4 py-3 font-semibold text-dark transition focus:translate-y-0">
+      Skip to content
+    </a>
     <!-- Navigation -->
     <nav
       class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-glass/10 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 transition-all duration-300 hidden md:flex"
     >
       <div class="flex justify-center items-center">
           <a
-            href="#"
+            href="#home"
             class="text-xl font-bold text-primary mr-8 transition hover:text-secondary"
           >
             WAN<span class="text-secondary">ADAM</span>
@@ -132,80 +209,29 @@
             </a>
           </div>
 
-          <!-- Mobile Toggle Button -->
-          <!-- Mobile Toggle Button -->
-          <button
-            id="mobile-menu-button"
-            class="relative w-8 h-8 md:hidden focus:outline-none z-50 ml-4 hidden"
-          >
-            <div
-              id="bar1"
-              class="absolute w-6 h-0.5 bg-dark transition-all duration-300 ease-in-out origin-left top-2"
-            ></div>
-            <div
-              id="bar2"
-              class="absolute w-6 h-0.5 bg-dark transition-all duration-300 ease-in-out top-4"
-            ></div>
-            <div
-              id="bar3"
-              class="absolute w-6 h-0.5 bg-dark transition-all duration-300 ease-in-out origin-left top-6"
-            ></div>
-          </button>
-        </div>
       </div>
     </nav>
 
-    <!-- Overlay -->
-    <div
-      id="overlay"
-      class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity duration-300 hidden"
-    ></div>
-
-    <!-- Mobile Sidebar Menu -->
-    <div
-      id="mobile-menu"
-      class="fixed top-20 left-1/2 transform -translate-x-1/2 w-80 bg-glass/0 backdrop-blur-2xl z-50 rounded-2xl shadow-2xl border border-white/20 md:hidden transition-transform duration-300 -translate-y-full hidden"
-    >
-      <div class="p-6 space-y-4">
-        <a href="#home" class="block text-light hover:text-primary transition py-2"
-          ><i class="fas fa-home mr-2"></i>Home</a
-        >
-        <a href="#about" class="block text-light hover:text-primary transition py-2"
-          ><i class="fas fa-user mr-2"></i>About</a
-        >
-        <a
-          href="#experience"
-          class="block text-light hover:text-primary transition py-2"
-          ><i class="fas fa-pencil-alt mr-2"></i>Experience</a
-        >
-        <a href="#work" class="block text-light hover:text-primary transition py-2"
-          ><i class="fas fa-code mr-2"></i>Work</a
-        >
-        <a href="#contact" class="block text-light hover:text-primary transition py-2"
-          ><i class="fas fa-envelope mr-2"></i>Contact</a
-        >
-      </div>
-    </div>
-
     <!-- Bottom Navigation for Mobile -->
-    <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 z-50 bg-glass/0 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 flex space-x-6 items-center md:hidden">
-      <a href="#home" class="nav-link text-center p-2">
+    <nav class="mobile-dock md:hidden" aria-label="Mobile navigation">
+      <a href="#home" class="nav-link text-center p-2" aria-label="Home" title="Home">
         <i class="fas fa-home text-xl"></i>
       </a>
-      <a href="#about" class="nav-link text-center p-2">
+      <a href="#about" class="nav-link text-center p-2" aria-label="About" title="About">
         <i class="fas fa-user text-xl"></i>
       </a>
-      <a href="#experience" class="nav-link text-center p-2">
+      <a href="#experience" class="nav-link text-center p-2" aria-label="Experience" title="Experience">
         <i class="fas fa-pencil-alt text-xl"></i>
       </a>
-      <a href="#work" class="nav-link text-center p-2">
+      <a href="#work" class="nav-link text-center p-2" aria-label="Projects" title="Projects">
         <i class="fas fa-code text-xl"></i>
       </a>
-      <a href="#contact" class="nav-link text-center p-2">
+      <a href="#contact" class="nav-link text-center p-2" aria-label="Contact" title="Contact">
         <i class="fas fa-envelope text-xl"></i>
       </a>
     </nav>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section
       id="home"
@@ -220,38 +246,36 @@
               ></div>
               <img
                 src="img/personal.jpg"
-                alt="Wan Adam"
+                alt="Portrait of Wan Adam"
+                width="320"
+                height="320"
+                fetchpriority="high"
                 class="relative w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-glass/50 shadow-2xl z-10 backdrop-blur-sm"
               />
             </div>
           </div>
           <div class="md:w-1/2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">
-              <span class="text-primary">WAN ADAM</span>
-              <!-- <span class="text-secondary">ADAM</span> -->
+            <p class="mb-4 font-medium text-secondary">Malaysia-based · Open to opportunities</p>
+            <h1 class="text-4xl md:text-6xl font-bold mb-5 leading-tight">
+              Full-stack developer building reliable business applications.
             </h1>
-            <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-light/80">
-              Full-Stack Web Developer
-            </h2>
-            <p class="text-lg mb-8 text-light/70 leading-relaxed">
-              Hi, I'm <span class="font-semibold text-primary">Adam</span>, a
-              passionate web application developer specializing in building
-              robust, scalable, and user-friendly web applications. With a
-              strong foundation in modern web technologies, I aim to deliver
-              high-quality solutions that meet the needs of my clients and
-              users.
+            <p class="text-lg md:text-xl mb-8 text-light/70 leading-relaxed max-w-2xl">
+              I'm Wan Adam. I build and maintain Laravel applications across
+              procurement, content management, HR, e-commerce, and data
+              visualization, with hands-on experience in Vue, React, and AWS.
             </p>
             <div class="flex flex-wrap gap-4">
               <a
-                href="#about"
-                class="px-8 py-3 bg-glass/10 backdrop-blur-md text-light rounded-full font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 border border-white/10 hover:border-primary/50"
+                href="#work"
+                class="px-8 py-3 bg-secondary text-dark rounded-full font-semibold shadow-lg hover:bg-sky-300 transform hover:-translate-y-1 transition-all duration-300"
               >
-                Learn More
+                View Selected Work
               </a>
               <a
                 href="https://www.linkedin.com/in/wan-adam-66a37b170/"
                 target="_blank"
-                class="px-8 py-3 bg-secondary text-primary rounded-full font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center"
+                rel="noopener noreferrer"
+                class="px-8 py-3 bg-glass/10 backdrop-blur-md text-light rounded-full font-medium border border-white/20 hover:border-secondary transform hover:-translate-y-1 transition-all duration-300 flex items-center"
               >
                 <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
               </a>
@@ -294,7 +318,11 @@
               ></div>
               <img
                 src="img/code-2.jpg"
-                alt="About Wan Adam"
+                alt="Developer workspace with code on screen"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 class="relative rounded-xl shadow-2xl z-10 w-full h-auto object-cover transform group-hover:-rotate-1 transition duration-300"
               />
             </div>
@@ -302,32 +330,28 @@
 
           <div class="lg:w-1/2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
             <h3 class="text-2xl font-semibold mb-6 text-light">
-              Professional Web Developer
+              From product requirements to production deployment
             </h3>
             <p class="text-light/80 mb-6 leading-relaxed">
-              I'm a passionate web application developer with over 1 years of
-              experience specializing in full-stack Laravel development. From
-              academic projects to production-level systems, I’ve built
-              responsive, secure, and scalable web applications.
+              I am a Computer Science graduate specializing in Web Technology,
+              with over two years of hands-on experience across academic,
+              internship, freelance, and production projects. My core focus is
+              full-stack Laravel development.
             </p>
             <p class="text-light/80 mb-6 leading-relaxed">
-              As a Computer Science graduate specializing in Web Technology, I
-              gained strong hands-on experience with Laravel during my final
-              year project and internship. I worked with Git version control and
-              contributed to collaborative Agile-based development in real
-              client projects.
+              I have worked on existing business systems as well as greenfield
+              applications: diagnosing bugs, delivering requested features,
+              integrating third-party services, and collaborating through Git
+              and Agile workflows.
             </p>
             <p class="text-light/80 mb-6 leading-relaxed">
-              In a separate role outside of my internship, I expanded my
-              expertise by working with cloud infrastructure and DevOps
-              practices. I deployed Laravel and Next.js applications using AWS
-              services such as EC2, Route 53, and RDS, and handled real-world
-              server provisioning and CI/CD automation.
+              My deployment experience includes Laravel and Next.js
+              applications on AWS EC2, RDS, and Route 53, along with server
+              provisioning and deployment automation.
             </p>
             <p class="text-light/80 mb-8 leading-relaxed">
-              I’m continuously learning new technologies and tools to stay ahead
-              in the fast-evolving tech landscape, with a strong focus on
-              delivering clean, efficient, and future-ready solutions.
+              I care about maintainable code, dependable releases, and turning
+              business requirements into straightforward user experiences.
             </p>
 
             <div class="mb-8">
@@ -405,277 +429,53 @@
     <section id="experience" class="py-20 bg-dark/80 relative">
       <div class="absolute inset-0 bg-gradient-to-b from-dark/60 to-dark/90"></div>
       <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 relative inline-block text-light">
-            <span class="relative z-10"
-              >My <span class="text-primary">Expertise</span></span
-            >
-            <span
-              class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-primary/30 to-secondary/30 -z-0"
-            ></span>
-          </h2>
-          <div
-            class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"
-          ></div>
-          <p class="max-w-2xl mx-auto mt-6 text-light/70">
-            Technologies I specialize in and methodologies I follow to deliver
-            high-quality web applications.
+        <div class="text-center mb-14">
+          <p class="text-secondary font-semibold uppercase tracking-[0.2em] text-sm mb-3">Experience</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-light">How I contribute to a project</h2>
+          <p class="max-w-2xl mx-auto mt-5 text-light/70">
+            Practical experience across client delivery, production maintenance,
+            cloud deployment, and collaborative development.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-12">
-          <!-- Laravel Inertia Vue JS -->
-          <div
-            class="bg-glass/10 backdrop-blur-md p-8 rounded-xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:-translate-y-2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000 border border-light/10"
-          >
-            <div class="flex items-center mb-6">
-              <div class="bg-primary/10 p-3 rounded-lg mr-4">
-                <i class="fab fa-laravel text-secondary text-2xl"></i>
+        <div class="max-w-5xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-8">
+          <article class="rounded-2xl border border-white/10 bg-white/5 p-8 scroll-animate opacity-0 translate-y-10 transition-all duration-700">
+            <div class="flex items-start gap-5">
+              <div class="shrink-0 rounded-xl bg-secondary/10 p-3 text-secondary">
+                <i class="fas fa-briefcase text-xl" aria-hidden="true"></i>
               </div>
-              <h3 class="text-xl font-bold text-light">
-                Laravel Inertia Vue JS
-              </h3>
+              <div>
+                <p class="text-sm font-semibold text-secondary mb-2">Client and internship work</p>
+                <h3 class="text-2xl font-bold text-light">Full-Stack Web Development</h3>
+                <p class="mt-4 leading-relaxed text-light/75">
+                  Built new applications and contributed fixes and enhancements
+                  to existing Laravel systems, including procurement,
+                  registration, content management, HR, and e-commerce products.
+                </p>
+                <ul class="mt-6 space-y-3 text-light/75">
+                  <li class="flex gap-3"><i class="fas fa-check mt-1 text-secondary" aria-hidden="true"></i><span>Translated business requirements into maintainable application features.</span></li>
+                  <li class="flex gap-3"><i class="fas fa-check mt-1 text-secondary" aria-hidden="true"></i><span>Integrated REST APIs and Stripe and SenangPay payment workflows.</span></li>
+                  <li class="flex gap-3"><i class="fas fa-check mt-1 text-secondary" aria-hidden="true"></i><span>Worked with Git and Agile practices in a cross-functional teams.</span></li>
+                </ul>
+              </div>
             </div>
-            <p class="text-light/80 mb-6">
-              Laravel Inertia is a powerful tool that enables developers to
-              create contemporary single-page applications (SPAs) with Laravel
-              as the backend and Vue.js as the frontend framework, while
-              avoiding the complexities of standard APIs. It serves as a bridge
-              between the two, allowing for smooth communication and rendering
-              of Vue components straight from Laravel routes.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Laravel</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Vue.js</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Inertia.js</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >SPA</span
-              >
-            </div>
-          </div>
+          </article>
 
-          <!-- Laravel Livewire -->
-          <div
-            class="bg-glass/10 backdrop-blur-md p-8 rounded-xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:-translate-y-2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000 border border-light/10"
-          >
-            <div class="flex items-center mb-6">
-              <div class="bg-secondary/10 p-3 rounded-lg mr-4">
-                <i class="fas fa-bolt text-primary text-2xl"></i>
+          <div class="grid gap-8">
+            <article class="rounded-2xl border border-white/10 bg-white/5 p-7 scroll-animate opacity-0 translate-y-10 transition-all duration-700">
+              <h3 class="text-xl font-bold text-light mb-3">Cloud & delivery</h3>
+              <p class="text-light/75 leading-relaxed">Provisioned and deployed Laravel and Next.js applications using EC2, RDS, and Route 53, with practical server and release-workflow experience.</p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary">AWS</span>
+                <span class="rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary">Deployment</span>
+                <span class="rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary">CI/CD</span>
               </div>
-              <h3 class="text-xl font-bold text-light">Laravel Livewire</h3>
-            </div>
-            <p class="text-light/80 mb-6">
-              Laravel Livewire is a dynamic framework that allows developers to
-              create contemporary, interactive user interfaces for Laravel
-              applications without using much JavaScript. It enables you to
-              construct reactive components that respond to user activities in
-              real time while still utilising familiar Blade templates. Livewire
-              allows you to effortlessly maintain state, process form
-              submissions, and refresh the UI without the need for sophisticated
-              front-end frameworks.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >Livewire</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >Reactive UI</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >Blade</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >Real-time</span
-              >
-            </div>
-          </div>
-
-          <!-- AWS Cloud & DevOps -->
-          <div
-            class="bg-glass/10 backdrop-blur-md p-8 rounded-xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:-translate-y-2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000 border border-light/10"
-          >
-            <div class="flex items-center mb-6">
-              <div class="bg-primary/10 p-3 rounded-lg mr-4">
-                <i class="fas fa-server text-secondary text-2xl"></i>
-              </div>
-              <h3 class="text-xl font-bold text-light">
-                AWS Cloud & DevOps
-              </h3>
-            </div>
-            <p class="text-light/80 mb-6">
-              I have experience configuring and deploying full-stack
-              applications using AWS services such as EC2 for server hosting,
-              RDS for database management, and Route 53 for domain routing. I
-              follow DevOps practices like environment provisioning, secure
-              deployment workflows, and server monitoring.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >AWS EC2</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >AWS RDS</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Route 53</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Deployment</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >DevOps</span
-              >
-            </div>
-          </div>
-
-          <!-- Next.js & Laravel API Integration -->
-          <div
-            class="bg-glass/10 backdrop-blur-md p-8 rounded-xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:-translate-y-2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000 border border-light/10"
-          >
-            <div class="flex items-center mb-6">
-              <div class="bg-secondary/10 p-3 rounded-lg mr-4">
-                <i class="fab fa-react text-primary text-2xl"></i>
-              </div>
-              <h3 class="text-xl font-bold text-light">
-                Next.js & Laravel API Integration
-              </h3>
-            </div>
-            <p class="text-light/80 mb-6">
-              I use Next.js as a modern frontend framework, integrating it with
-              Laravel APIs to build fast, scalable, and SEO-friendly web
-              applications. My experience includes authentication, data fetching
-              with SSR, and component optimization for seamless user
-              experiences.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >Next.js</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >React</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >Laravel API</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >RESTful</span
-              >
-              <span
-                class="px-3 py-1 bg-secondary/10 text-primary rounded-full text-sm"
-                >SSR</span
-              >
-            </div>
-          </div>
-
-          <!-- Payment Gateways -->
-          <div
-            class="bg-glass/10 backdrop-blur-md p-8 rounded-xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:-translate-y-2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000 border border-light/10"
-          >
-            <div class="flex items-center mb-6">
-              <div class="bg-primary/10 p-3 rounded-lg mr-4">
-                <i class="fas fa-credit-card text-secondary text-2xl"></i>
-              </div>
-              <h3 class="text-xl font-bold text-light">Payment Gateways</h3>
-            </div>
-            <p class="text-light/80 mb-6">
-              I have experience integrating popular payment gateways like Stripe
-              and SenangPay into web applications. This includes secure payment
-              processing, webhook handling, subscription management, and
-              compliance with PCI standards to ensure safe and reliable
-              transactions.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Stripe</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >SenangPay</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Payment Gateway</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Laravel</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Integration</span
-              >
-            </div>
-          </div>
-
-          <!-- Agile Methodologies -->
-          <div
-            class="bg-glass/10 backdrop-blur-md p-8 rounded-xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:-translate-y-2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000 border border-light/10"
-          >
-            <div class="flex items-center mb-6">
-              <div class="bg-primary/10 p-3 rounded-lg mr-4">
-                <i class="fas fa-project-diagram text-secondary text-2xl"></i>
-              </div>
-              <h3 class="text-xl font-bold text-light">
-                Agile Methodologies
-              </h3>
-            </div>
-            <p class="text-light/80 mb-6">
-              Experienced in working within Agile teams, I have contributed to
-              projects following Agile methodologies, including Scrum and
-              Kanban. During my internship at MZR GLOBAL SDN BHD, I collaborated
-              with cross-functional teams, participated in daily stand-ups,
-              sprint planning, and retrospectives, and delivered incremental
-              updates to projects.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Scrum</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Kanban</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Sprints</span
-              >
-              <span
-                class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                >Collaboration</span
-              >
-            </div>
-            <!-- <div class="md:w-1/2">
-                <img
-                  src="img/mzr.jpg"
-                  alt="Agile Methodology"
-                  class="rounded-lg shadow-md w-full h-auto object-cover"
-                />
-              </div> -->
+            </article>
+            <article class="rounded-2xl border border-white/10 bg-white/5 p-7 scroll-animate opacity-0 translate-y-10 transition-all duration-700">
+              <h3 class="text-xl font-bold text-light mb-3">Core stack</h3>
+              <p class="text-light/75 leading-relaxed">Laravel, PHP, MySQL, Livewire, Inertia, Vue.js, React, Next.js, JavaScript, Git, and REST APIs.</p>
+              <p class="mt-4 text-sm text-light/55">Selected for each project based on its product and maintenance needs.</p>
+            </article>
           </div>
         </div>
       </div>
@@ -688,7 +488,7 @@
         <div class="text-center mb-16">
           <h2 class="text-3xl md:text-4xl font-bold mb-4 relative inline-block text-light">
             <span class="relative z-10"
-              >My <span class="text-primary">Projects</span></span
+              >Selected <span class="text-secondary">Projects</span></span
             >
             <span
               class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-primary/30 to-secondary/30 -z-0"
@@ -698,7 +498,8 @@
             class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"
           ></div>
           <p class="max-w-2xl mx-auto mt-6 text-light/70">
-            A selection of my recent work showcasing my skills and capabilities.
+            Real client, production-maintenance, and academic work. Each case
+            study explains the product context, contribution, and technology.
           </p>
         </div>
 
@@ -711,25 +512,26 @@
               <img
                 src="img/imf-data.png"
                 alt="IMF Data Integration"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
             <div
-              class="overlay-content absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
+              class="project-details p-6"
             >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
+              <div>
+                <p class="text-sm font-semibold text-secondary mb-2">Freelance · API integration · React</p>
                 <h3 class="text-xl font-bold text-white mb-2">
                   IMF Data Integration
                 </h3>
-                <p class="text-gray-200 mb-4">
-                  Coal, Natural Gas, and Oil index chart integration in React
+                <p class="text-light/70 mb-4">
+                  Integrated IMF commodity data and transformed it into combined and individual charts with selectable timeframes.
                 </p>
                 <a
                   href="imf-integration.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
@@ -742,64 +544,66 @@
               <img
                 src="img/syaliarisa-new.png"
                 alt="SYALIARISA"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
             <div
-              class="overlay-content absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
+              class="project-details p-6"
             >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
+              <div>
+                <p class="text-sm font-semibold text-secondary mb-2">Freelance · Laravel CMS</p>
                 <h3 class="text-xl font-bold text-white mb-2">
                   Syaliarisa Sdn Bhd
                 </h3>
-                <p class="text-gray-200 mb-4">Content management system</p>
+                <p class="text-light/70 mb-4">Built a client CMS for managing pages, images, and media without technical assistance.</p>
                 <a
                   href="syaliarisa.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
           </div>
           <!-- MPRC -->
           <div
-            class="project-card group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
+            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
           >
             <div class="h-64 overflow-hidden">
               <img
                 src="img/mprc-new.png"
                 alt="MPRC"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
-            <div
-              class="overlay-content absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
-            >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
+            <div class="project-details p-6">
+              <div>
+                <p class="text-sm font-semibold text-secondary mb-2">Production maintenance · Laravel · AWS</p>
                 <h3 class="text-xl font-bold text-white mb-2">
                   Malaysia Petroleum Resources Corporation
                 </h3>
-                <p class="text-gray-200 mb-4">Procurement system</p>
+                <p class="text-light/70 mb-4">Maintained and fixed defects in a procurement platform supporting vendor, contract, and approval workflows.</p>
                 <a
                   href="mprc.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
           </div>
           <!-- SMBP -->
           <div
-            class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
+            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
           >
             <div class="h-64 overflow-hidden">
               <img
                 src="img/smbp.png"
                 alt="SMBP"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -812,11 +616,11 @@
                 <h3 class="text-xl font-bold text-white mb-2">
                   Sistem Maklumat Bersepadu Pengakap Malaysia
                 </h3>
-                <p class="text-gray-200 mb-4">Registration system</p>
+                <p class="text-light/70 mb-4">Implemented fixes and enhancements for a Laravel registration system with SenangPay and AWS deployment.</p>
                 <a
                   href="smbp.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
@@ -842,20 +646,22 @@
                 <p class="text-gray-200 mb-4">Web portal</p>
                 <a
                   href="portal.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
           </div> -->
           <!-- Sport Shop -->
           <div
-            class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
+            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
           >
             <div class="h-64 overflow-hidden">
               <img
                 src="img/sportshop.png"
                 alt="Sport Shop"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -866,11 +672,11 @@
                 class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
               >
                 <h3 class="text-xl font-bold text-white mb-2">Sport Shop</h3>
-                <p class="text-gray-200 mb-4">E-commerce system</p>
+                <p class="text-light/70 mb-4">Built an e-commerce workflow with product management, customer accounts, orders, and Stripe payments.</p>
                 <a
                   href="ecommerce.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
@@ -878,12 +684,14 @@
 
           <!-- Opih -->
           <div
-            class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
+            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
           >
             <div class="h-64 overflow-hidden">
               <img
                 src="img/opih2.png"
                 alt="Opih"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -895,12 +703,12 @@
               >
                 <h3 class="text-xl font-bold text-white mb-2">Opih</h3>
                 <p class="text-gray-200 mb-4">
-                  Human resource management system
+                  Human-resource workflows for employee data, recruitment, and administrative processes.
                 </p>
                 <a
                   href="opih.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
@@ -908,12 +716,14 @@
 
           <!-- Training Management System -->
           <div
-            class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
+            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
           >
             <div class="h-64 overflow-hidden">
               <img
                 src="img/trms.png"
                 alt="Training Management System"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -926,11 +736,11 @@
                 <h3 class="text-xl font-bold text-white mb-2">
                   Training Management System
                 </h3>
-                <p class="text-gray-200 mb-4">Manage staff training</p>
+                <p class="text-light/70 mb-4">Final-year project for managing training programs, employee development, records, and permissions.</p>
                 <a
                   href="training.html"
-                  class="inline-block px-4 py-2 bg-secondary text-white hover:text-black rounded-md hover:bg-primary/90 transition"
-                  >View Project</a
+                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
+                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
                 >
               </div>
             </div>
@@ -996,6 +806,7 @@
                     <a
                       href="https://www.linkedin.com/in/wan-adam-66a37b170/"
                       target="_blank"
+                      rel="noopener noreferrer"
                       class="hover:underline"
                       >linkedin.com/in/wan-adam-66a37b170/</a
                     >
@@ -1011,6 +822,7 @@
                     <a
                       href="https://github.com/wanadam00"
                       target="_blank"
+                      rel="noopener noreferrer"
                       class="hover:underline"
                       >github.com/wanadam00</a
                     >
@@ -1027,6 +839,7 @@
               >
                 <!-- Optional hidden inputs -->
                 <input type="hidden" name="_captcha" value="false" />
+                <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <!-- <input
                   type="hidden"
                   name="_next"
@@ -1114,6 +927,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="bg-glass/10 backdrop-blur-xl text-light border-t border-light/10">
@@ -1121,7 +935,7 @@
         <div class="flex flex-col md:flex-row justify-between py-12">
           <!-- Brand & About - Full width on mobile -->
           <div class="mb-8 md:mb-0 w-full md:w-auto text-center md:text-left">
-            <a href="#" class="text-2xl font-bold text-primary block mb-4">
+            <a href="#home" class="text-2xl font-bold text-primary block mb-4">
               WAN<span class="text-secondary">ADAM</span>
             </a>
             <p class="text-light/70 max-w-md mx-auto md:mx-0 mb-6">
@@ -1139,6 +953,7 @@
               <a
                 href="https://www.linkedin.com/in/wan-adam-66a37b170/"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="text-light/70 hover:text-primary transition transform hover:scale-110"
                 aria-label="LinkedIn"
               >
@@ -1147,6 +962,7 @@
               <a
                 href="https://github.com/wanadam00"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="text-light/70 hover:text-primary transition transform hover:scale-110"
                 aria-label="GitHub"
               >
@@ -1200,83 +1016,37 @@
 
         <!-- Copyright - Proper spacing for mobile -->
         <div class="border-t border-light/10 py-6 text-center text-light/60">
-          <p>&copy; 2025 Wan Adam. All rights reserved.</p>
+          <p>&copy; 2026 Wan Adam. Built with HTML and Tailwind CSS.</p>
         </div>
       </div>
     </footer>
 
     <!-- Back to Top Button -->
-    <a
+    <!-- <a
       href="#home"
       id="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
       class="fixed bottom-8 right-8 bg-glass/10 backdrop-blur-md text-light p-3 rounded-full shadow-2xl opacity-0 invisible transition-all duration-300 border border-light/10 hover:border-primary/50 hover:bg-primary/20"
     >
       <i class="fas fa-arrow-up"></i>
-    </a>
+    </a> -->
 
     <script>
-      // Mobile menu toggle
-      const button = document.getElementById("mobile-menu-button");
-      const sidebar = document.getElementById("mobile-menu");
-      const overlay = document.getElementById("overlay");
-
-      const bar1 = document.getElementById("bar1");
-      const bar2 = document.getElementById("bar2");
-      const bar3 = document.getElementById("bar3");
-
-      button.addEventListener("click", () => {
-        const isOpen = sidebar.classList.contains("translate-y-0");
-
-        sidebar.classList.toggle("-translate-y-full");
-        sidebar.classList.toggle("translate-y-0");
-        overlay.classList.toggle("hidden");
-
-        // Animate hamburger to X
-        if (!isOpen) {
-          bar1.classList.add("rotate-45", "translate-y-2");
-          bar3.classList.add("-rotate-45", "-translate-y-2");
-          bar2.classList.add("opacity-0");
-        } else {
-          bar1.classList.remove("rotate-45", "translate-y-2");
-          bar3.classList.remove("-rotate-45", "-translate-y-2");
-          bar2.classList.remove("opacity-0");
-        }
-      });
-
-      overlay.addEventListener("click", () => {
-        sidebar.classList.add("-translate-y-full");
-        sidebar.classList.remove("translate-y-0");
-        overlay.classList.add("hidden");
-
-        // Reset icon
-        bar1.classList.remove("rotate-45", "translate-y-2");
-        bar3.classList.remove("-rotate-45", "-translate-y-2");
-        bar2.classList.remove("opacity-0");
-      });
-
       // Smooth scrolling for navigation links
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-
           const targetId = this.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+
           const targetElement = document.querySelector(targetId);
 
           if (targetElement) {
+            e.preventDefault();
             window.scrollTo({
               top: targetElement.offsetTop - 80,
               behavior: "smooth",
             });
-
-            // Close mobile menu if open
-            sidebar.classList.add("-translate-y-full");
-            sidebar.classList.remove("translate-y-0");
-            overlay.classList.add("hidden");
-
-            // Reset hamburger icon back to bars
-            bar1.classList.remove("rotate-45", "translate-y-2");
-            bar3.classList.remove("-rotate-45", "-translate-y-2");
-            bar2.classList.remove("opacity-0");
           }
         });
       });
@@ -1305,10 +1075,6 @@
             // In view
             element.classList.remove("opacity-0", "translate-y-10");
             element.classList.add("opacity-100", "translate-y-0");
-          } else {
-            // Out of view
-            element.classList.remove("opacity-100", "translate-y-0");
-            element.classList.add("opacity-0", "translate-y-10");
           }
         });
       };
