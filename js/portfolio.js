@@ -130,6 +130,57 @@
     setInterval(() => { i = (i + 1) % navs.length; show(i); }, 2600);
   };
 
+  // Reveal a batch of elements. After a long jump (e.g. tapping a nav link) the batch can hold
+  // dozens of elements: ones already scrolled past appear instantly, and the visible ones share
+  // a stagger capped at 0.6s so the section you land on never waits.
+  const revealBatch = (gsap, els, vars) => {
+    const passed = els.filter((e) => e.getBoundingClientRect().bottom <= 0);
+    const rest = els.filter((e) => !passed.includes(e));
+    if (passed.length) gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+    if (rest.length) gsap.to(rest, { opacity: 1, stagger: Math.min(0.09, 0.6 / rest.length), overwrite: true, ...vars });
+  };
+
+  /* ------------------------------------------------------------------
+     Gentle mode (device has "Reduce Motion" on, e.g. iPhone setting):
+     opacity fades, counters, scroll-linked timeline, typing and text
+     swaps — but nothing slides, tilts, zooms or parallaxes.
+  ------------------------------------------------------------------ */
+  const gentle = root.classList.contains("gentle") && hasGsap;
+  if (!gentle) root.classList.remove("gentle");
+  if (gentle) {
+    window.__portfolioReady = true;
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
+    if (!isHome) {
+      $$(".project-content > div, .project-content .space-y-8 > div, .project-content .grid > div, .next-case")
+        .forEach((el) => el.classList.add("reveal"));
+    }
+    gsap.to(".hero-in, .hero__title", { opacity: 1, duration: 1, stagger: 0.12, ease: "power1.out" });
+    ScrollTrigger.batch(".reveal", {
+      start: "top 92%", once: true,
+      onEnter: (els) => revealBatch(gsap, els, { duration: 0.8, ease: "power1.out" }),
+    });
+    $$("[data-count]").forEach((el) => {
+      const end = Number(el.dataset.count);
+      const o = { v: 0 };
+      el.textContent = "0";
+      ScrollTrigger.create({
+        trigger: el, start: "top 92%", once: true,
+        onEnter: () => gsap.to(o, { v: end, duration: end > 100 ? 2 : 1.4, ease: "power1.out", onUpdate: () => { el.textContent = Math.round(o.v); } }),
+      });
+    });
+    if ($(".timeline")) {
+      gsap.to(".timeline__fill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".timeline", start: "top 65%", end: "bottom 65%", scrub: true } });
+    }
+    typeTerminal();
+    startRotator();
+    startHrWire();
+    setActive();
+    window.addEventListener("scroll", setActive, { passive: true });
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+    return;
+  }
+
   if (!motion) {
     renderTerminalInstant();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) startHrWire();
@@ -376,7 +427,7 @@
     ScrollTrigger.batch(".reveal", {
       start: "top 92%",
       once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.09, overwrite: true }),
+      onEnter: (els) => revealBatch(gsap, els, { y: 0, duration: 1 }),
     });
 
     // Count-up stats

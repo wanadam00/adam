@@ -64,8 +64,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="css/project-pages.css" />
-    <link rel="stylesheet" href="css/mobile-nav.css" />
-    <script src="js/mobile-nav.js" defer></script>
+    <link rel="stylesheet" href="css/mobile-nav.css?v=20261203" />
+    <script src="js/mobile-nav.js?v=20261203" defer></script>
     <style>
       .nav-link.active {
         color: #ffffff;
@@ -80,21 +80,21 @@
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
-        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        d.classList.add("motion");
-        setTimeout(function () { if (!window.__portfolioReady) d.classList.remove("motion", "is-loading"); }, 4000);
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("gentle");
+        else d.classList.add("motion");
+        setTimeout(function () { if (!window.__portfolioReady) d.classList.remove("motion", "is-loading", "gentle"); }, 4000);
       })();
     </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3EWA%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/portfolio.css" />
-    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/portfolio.css?v=20261203" />
+    <link rel="stylesheet" href="css/case.css?v=20261203" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="js/portfolio.js" defer></script>
+    <script src="js/portfolio.js?v=20261203" defer></script>
   </head>
 
   <body class="font-sans bg-dark text-light dark">

@@ -16,7 +16,7 @@ body .project-hero {
     radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.16), transparent 26rem),
     var(--bg);
 }
-body .project-hero::before { opacity: 0.45; background-size: 64px 64px; }
+body .project-hero::before { display: none; } /* no background grid */
 body .project-hero h1 {
   font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em;
   font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.02; max-width: 20ch;
