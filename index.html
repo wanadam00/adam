@@ -3,1119 +3,538 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wan Adam | Full-Stack Web Developer</title>
+    <title>Wan Mohamad Adam | Senior Software Developer</title>
     <meta
       name="description"
-      content="Portfolio of Wan Adam, a Malaysia-based full-stack developer building Laravel, Vue, React, and AWS-powered business applications."
+      content="Wan Mohamad Adam — Senior Executive Software Developer in Selangor, Malaysia. Laravel, Vue, React and secure business systems for procurement, HR, e-commerce and data."
     />
-    <meta name="theme-color" content="#0b1120" />
-    <meta property="og:title" content="Wan Adam | Full-Stack Web Developer" />
-    <meta property="og:description" content="Laravel, Vue, React, and AWS projects built for real business needs." />
+    <meta name="theme-color" content="#06080d" />
+    <meta property="og:title" content="Wan Mohamad Adam | Senior Software Developer" />
+    <meta property="og:description" content="Laravel, Vue and React systems built and maintained for real organisations." />
     <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3EWA%3C/text%3E%3C/svg%3E" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              primary: "#FFFFFF",
-              secondary: "#38BDF8",
-              dark: "#0B1120",
-              light: "#E2E8F0",
-              glass: "rgba(255, 255, 255, 0.1)",
-            },
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-            },
-            animation: {
-              "fade-in": "fadeIn 0.8s ease-out",
-              "slide-up": "slideUp 0.8s ease-out",
-              "float": "float 6s ease-in-out infinite",
-              "glow": "glow 2s ease-in-out infinite alternate",
-              "bounce-in": "bounceIn 1s ease-out",
-            },
-            keyframes: {
-              fadeIn: {
-                "0%": { opacity: "0", transform: "translateY(20px)" },
-                "100%": { opacity: "1", transform: "translateY(0)" },
-              },
-              slideUp: {
-                "0%": { transform: "translateY(30px)", opacity: "0" },
-                "100%": { transform: "translateY(0)", opacity: "1" },
-              },
-              float: {
-                "0%, 100%": { transform: "translateY(0)" },
-                "50%": { transform: "translateY(-10px)" },
-              },
-              glow: {
-                "0%": { boxShadow: "0 0 20px rgba(255, 255, 255, 0.5)" },
-                "100%": { boxShadow: "0 0 30px rgba(255, 255, 255, 0.8)" },
-              },
-              bounceIn: {
-                "0%": { transform: "scale(0.3)", opacity: "0" },
-                "50%": { transform: "scale(1.05)" },
-                "70%": { transform: "scale(0.9)" },
-                "100%": { transform: "scale(1)", opacity: "1" },
-              },
-            },
-          },
-        },
-      };
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion", "is-loading");
+        // Fail-safe: if animation libraries never initialise, show everything.
+        setTimeout(function () {
+          if (!window.__portfolioReady) d.classList.remove("motion", "is-loading");
+        }, 4000);
+      })();
     </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="css/mobile-nav.css" />
+    <link rel="stylesheet" href="css/portfolio.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
     <script src="js/mobile-nav.js" defer></script>
-    <style>
-      html { scroll-behavior: smooth; }
-      section { scroll-margin-top: 6rem; }
-      img { display: block; max-width: 100%; }
-      #home h1 {
-        font-size: clamp(2.25rem, 8vw, 3.75rem);
-        line-height: 1.08;
-        letter-spacing: -0.035em;
-        overflow-wrap: anywhere;
-        text-wrap: balance;
-      }
-      section h2 { text-wrap: balance; }
-      #work .project-card > div:first-child {
-        height: clamp(11rem, 50vw, 16rem);
-      }
-      #work .project-card h3,
-      #work .project-card p { overflow-wrap: anywhere; }
-      footer .container > .flex {
-        justify-content: center;
-        max-width: 64rem;
-        margin-inline: auto;
-        gap: 2rem clamp(3rem, 8vw, 6rem);
-      }
-      footer .container > .flex > div:first-child { margin-bottom: 0; }
-      .nav-link.active {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 20px;
-        padding: 8px 16px;
-        transition: all 0.3s ease;
-      }
-      :focus-visible {
-        outline: 3px solid #38bdf8;
-        outline-offset: 4px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
-        .scroll-animate { opacity: 1 !important; transform: none !important; }
-      }
-      .project-card {
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.04);
-      }
-      .project-card .project-details { flex: 1; }
-      #work .project-card > div:nth-child(2) {
-        position: static;
-        display: block;
-        flex: 1;
-        opacity: 1;
-        background: transparent;
-      }
-      #work .project-card > div:nth-child(2) > div { transform: none; }
-      @media (max-width: 767px) {
-        body { padding-bottom: 5.5rem; }
-      }
-      @media (max-width: 639px) {
-        section > .container,
-        footer > .container { padding-inline: 1.25rem; }
-        #home .container { padding-block: 5.5rem 3.5rem; }
-        #home img { width: 13rem; height: 13rem; }
-        #home p { font-size: 1rem; }
-        #about, #experience, #work, #contact { padding-block: 4rem; }
-        #about .mb-16, #work .mb-16, #contact .mb-16 { margin-bottom: 2.5rem; }
-        #contact .p-12 { padding: 1.25rem; }
-        #work .project-card > div:nth-child(2) { padding: 1.25rem; }
-        footer .container > .flex { gap: 1.75rem; }
-      }
-    </style>
-    <noscript><style>.scroll-animate { opacity: 1 !important; transform: none !important; }</style></noscript>
+    <script src="js/portfolio.js" defer></script>
   </head>
 
-  <body class="font-sans bg-dark text-light dark">
-    <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-secondary px-4 py-3 font-semibold text-dark transition focus:translate-y-0">
-      Skip to content
-    </a>
-    <!-- Navigation -->
-    <nav
-      class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-glass/10 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 transition-all duration-300 hidden md:flex"
-    >
-      <div class="flex justify-center items-center">
-          <a
-            href="#home"
-            class="text-xl font-bold text-primary mr-8 transition hover:text-secondary"
-          >
-            WAN<span class="text-secondary">ADAM</span>
-          </a>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
-          <!-- Desktop Nav -->
-          <div class="flex space-x-6">
-            <a href="#home" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <!-- <span class="mr-2"><i class="fas fa-home"></i></span> -->
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Home</span
-              >
-            </a>
-            <a href="#about" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <!-- <span class="mr-2"><i class="fas fa-user"></i></span> -->
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >About</span
-              >
-            </a>
-            <a href="#experience" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <!-- <span class="mr-2"><i class="fas fa-pencil-alt"></i></span> -->
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Experience</span
-              >
-            </a>
-            <a href="#work" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <!-- <span class="mr-2"><i class="fas fa-code"></i></span> -->
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Work</span
-              >
-            </a>
-            <a href="#contact" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <!-- <span class="mr-2"><i class="fas fa-envelope"></i></span> -->
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Contact</span
-              >
-            </a>
-          </div>
-
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <span class="preloader__mono">&lt;WA /&gt;</span>
+        <span class="preloader__count"><span data-preload-count>0</span>%</span>
       </div>
-    </nav>
+      <div class="preloader__bar"><span></span></div>
+    </div>
 
-    <!-- Bottom Navigation for Mobile -->
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Desktop navigation -->
+    <header class="topnav" aria-label="Primary">
+      <a href="#home" class="brand" aria-label="Wan Adam — home">
+        <span class="brand__mark">WA</span>
+        <span class="brand__name">wan<span>.adam</span></span>
+      </a>
+      <nav class="topnav__links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn--small btn--primary magnetic">Hire me <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </header>
+
+    <!-- Mobile dock -->
     <nav class="mobile-dock md:hidden" aria-label="Mobile navigation">
-      <a href="#home" class="nav-link text-center p-2" aria-label="Home" title="Home">
-        <i class="fas fa-home text-xl"></i>
-      </a>
-      <a href="#about" class="nav-link text-center p-2" aria-label="About" title="About">
-        <i class="fas fa-user text-xl"></i>
-      </a>
-      <a href="#experience" class="nav-link text-center p-2" aria-label="Experience" title="Experience">
-        <i class="fas fa-pencil-alt text-xl"></i>
-      </a>
-      <a href="#work" class="nav-link text-center p-2" aria-label="Projects" title="Projects">
-        <i class="fas fa-code text-xl"></i>
-      </a>
-      <a href="#contact" class="nav-link text-center p-2" aria-label="Contact" title="Contact">
-        <i class="fas fa-envelope text-xl"></i>
-      </a>
+      <a href="#home" class="nav-link" aria-label="Home" title="Home"><i class="fas fa-home"></i></a>
+      <a href="#about" class="nav-link" aria-label="About" title="About"><i class="fas fa-user"></i></a>
+      <a href="#experience" class="nav-link" aria-label="Experience" title="Experience"><i class="fas fa-briefcase"></i></a>
+      <a href="#work" class="nav-link" aria-label="Projects" title="Projects"><i class="fas fa-code"></i></a>
+      <a href="#contact" class="nav-link" aria-label="Contact" title="Contact"><i class="fas fa-envelope"></i></a>
     </nav>
 
     <main id="main-content">
-    <!-- Hero Section -->
-    <section
-      id="home"
-      class="min-h-screen flex items-center justify-center bg-gradient-to-br from-dark via-dark/90 to-dark/80 pt-20 relative overflow-hidden border-t border-light/10"
-    >
-      <div class="container mx-auto px-6 py-16 md:py-24 relative z-10">
-        <div class="flex flex-col md:flex-row items-center">
-          <div class="md:w-1/2 mb-12 md:mb-0 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
-            <div class="relative inline-block">
-              <div
-                class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-75 animate-pulse"
-              ></div>
-              <img
-                src="img/personal.jpg"
-                alt="Portrait of Wan Adam"
-                width="320"
-                height="320"
-                fetchpriority="high"
-                class="relative w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-glass/50 shadow-2xl z-10 backdrop-blur-sm"
-              />
-            </div>
-          </div>
-          <div class="md:w-1/2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
-            <p class="mb-4 font-medium text-secondary">Malaysia-based · Open to opportunities</p>
-            <h1 class="text-4xl md:text-6xl font-bold mb-5 leading-tight">
-              Full-stack developer building reliable business applications.
+      <!-- ============ HERO ============ -->
+      <section id="home" class="hero">
+        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="orb orb--a" aria-hidden="true"></div>
+        <div class="orb orb--b" aria-hidden="true"></div>
+
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow hero-in">
+              <span class="pulse-dot"></span> Senior Executive Software Developer · Selangor, Malaysia
+            </p>
+            <h1 class="hero__title" aria-label="Wan Mohamad Adam">
+              <span class="line"><span class="split">Wan Mohamad</span></span>
+              <span class="line"><span class="whole gradient-text">Adam.</span></span>
             </h1>
-            <p class="text-lg md:text-xl mb-8 text-light/70 leading-relaxed max-w-2xl">
-              I'm Wan Adam. I build and maintain Laravel applications across
-              procurement, content management, HR, e-commerce, and data
-              visualization, with hands-on experience in Vue, React, and AWS.
+            <p class="hero__role hero-in">
+              I build
+              <span class="rotator" aria-live="polite">
+                <span class="rotator__word is-active">Laravel business platforms</span>
+                <span class="rotator__word">Vue &amp; React interfaces</span>
+                <span class="rotator__word">secure, ISO 27001-ready systems</span>
+                <span class="rotator__word">REST &amp; payment integrations</span>
+              </span>
             </p>
-            <div class="flex flex-wrap gap-4">
-              <a
-                href="#work"
-                class="px-8 py-3 bg-secondary text-dark rounded-full font-semibold shadow-lg hover:bg-sky-300 transform hover:-translate-y-1 transition-all duration-300"
-              >
-                View Selected Work
+            <p class="hero__lead hero-in">
+              Software developer at <strong>Netsmart Sdn. Bhd.</strong> with production experience on
+              procurement, national registration, HR, e-commerce and data systems, from requirements and
+              tender specs to deployment.
+            </p>
+            <div class="hero__actions hero-in">
+              <a href="#work" class="btn btn--primary magnetic">View selected work <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/wan-adam-66a37b170/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
               </a>
-              <a
-                href="https://www.linkedin.com/in/wan-adam-66a37b170/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-8 py-3 bg-glass/10 backdrop-blur-md text-light rounded-full font-medium border border-white/20 hover:border-secondary transform hover:-translate-y-1 transition-all duration-300 flex items-center"
-              >
-                <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
+              <a href="https://github.com/wanadam00" target="_blank" rel="noopener noreferrer" class="btn btn--icon magnetic" aria-label="GitHub">
+                <i class="fab fa-github" aria-hidden="true"></i>
               </a>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Animated Background Elements -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-float"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
-        <div class="absolute top-1/2 left-1/2 w-32 h-32 bg-primary/10 rounded-full blur-2xl animate-float" style="animation-delay: 4s;"></div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-dark/50 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-dark/80 to-dark/40"></div>
-      <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 relative inline-block text-light">
-            <span class="relative z-10"
-              >About <span class="text-primary">Me</span></span
-            >
-            <span
-              class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-primary/30 to-secondary/30 -z-0"
-            ></span>
-          </h2>
-          <div
-            class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"
-          ></div>
-        </div>
-
-        <div class="flex flex-col lg:flex-row items-center gap-12">
-          <div class="lg:w-1/2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
-            <div class="relative group">
-              <div
-                class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-500"
-              ></div>
-              <img
-                src="img/code-2.jpg"
-                alt="Developer workspace with code on screen"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                class="relative rounded-xl shadow-2xl z-10 w-full h-auto object-cover transform group-hover:-rotate-1 transition duration-300"
-              />
+          <div class="hero__visual hero-in">
+            <div class="portrait">
+              <div class="portrait__ring" aria-hidden="true"></div>
+              <img src="img/personal.jpg" alt="Portrait of Wan Mohamad Adam" width="320" height="320" fetchpriority="high" />
+              <span class="chip chip--float chip--a"><i class="fab fa-laravel" aria-hidden="true"></i> Laravel</span>
+              <span class="chip chip--float chip--b"><i class="fab fa-vuejs" aria-hidden="true"></i> Vue</span>
+              <span class="chip chip--float chip--c"><i class="fab fa-react" aria-hidden="true"></i> React</span>
+              <span class="chip chip--float chip--d"><i class="fas fa-shield-halved" aria-hidden="true"></i> ISO 27001</span>
             </div>
-          </div>
 
-          <div class="lg:w-1/2 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
-            <h3 class="text-2xl font-semibold mb-6 text-light">
-              From product requirements to production deployment
-            </h3>
-            <p class="text-light/80 mb-6 leading-relaxed">
-              I am a Computer Science graduate specializing in Web Technology,
-              with over two years of hands-on experience across academic,
-              internship, freelance, and production projects. My core focus is
-              full-stack Laravel development.
-            </p>
-            <p class="text-light/80 mb-6 leading-relaxed">
-              I have worked on existing business systems as well as greenfield
-              applications: diagnosing bugs, delivering requested features,
-              integrating third-party services, and collaborating through Git
-              and Agile workflows.
-            </p>
-            <p class="text-light/80 mb-6 leading-relaxed">
-              My deployment experience includes Laravel and Next.js
-              applications on AWS EC2, RDS, and Route 53, along with server
-              provisioning and deployment automation.
-            </p>
-            <p class="text-light/80 mb-8 leading-relaxed">
-              I care about maintainable code, dependable releases, and turning
-              business requirements into straightforward user experiences.
-            </p>
-
-            <div class="mb-8">
-              <h3
-                class="text-xl font-semibold mb-4 text-light border-b border-light/20 pb-2"
-              >
-                Education
-              </h3>
-              <div class="space-y-6">
-                <div
-                  class="bg-glass/10 backdrop-blur-sm p-6 rounded-lg border border-light/10 shadow-lg hover:shadow-xl transition duration-300"
-                >
-                  <h4 class="font-bold text-lg text-light">
-                    Bachelor of Computer Science (Web Technology) with Honours
-                  </h4>
-                  <p class="text-light/80">
-                    Universiti Tun Hussein Onn Malaysia (UTHM)
-                  </p>
-                  <p class="text-light/60 text-sm">2021 - 2025</p>
-                  <ul class="mt-2 space-y-1 text-light/70 text-sm">
-                    <li class="flex items-start">
-                      <span class="text-primary mr-2">•</span>
-                      <span>CGPA: 3.23/4.00</span>
-                    </li>
-                    <li class="flex items-start">
-                      <span class="text-primary mr-2">•</span>
-                      <span>Specialization: Web development</span>
-                    </li>
-                    <li class="flex items-start">
-                      <span class="text-primary mr-2">•</span>
-                      <span
-                        >Final Year Project: "Training Record Management
-                        System"</span
-                      >
-                    </li>
-                  </ul>
-                </div>
-
-                <div
-                  class="bg-glass/10 backdrop-blur-sm p-6 rounded-lg border border-light/10 shadow-lg hover:shadow-xl transition duration-300"
-                >
-                  <h4 class="font-bold text-lg text-light">
-                    Diploma in Engineering Electronic Computer
-                  </h4>
-                  <p class="text-light/80">
-                    Politeknik Sultan Mizan Zainal Abidin
-                  </p>
-                  <p class="text-light/60 text-sm">2018 - 2021</p>
-                  <ul class="mt-2 space-y-1 text-light/70 text-sm">
-                    <li class="flex items-start">
-                      <span class="text-secondary mr-2">•</span>
-                      <span>CGPA: 3.45/4.00</span>
-                    </li>
-                    <li class="flex items-start">
-                      <span class="text-secondary mr-2">•</span>
-                      <span>Specialization: Computer Engineering</span>
-                    </li>
-                    <li class="flex items-start">
-                      <span class="text-secondary mr-2">•</span>
-                      <span
-                        >Final Year Project: "Smart Door Lock System Using
-                        Arduino"</span
-                      >
-                    </li>
-                  </ul>
-                </div>
+            <div class="terminal" aria-label="Terminal summary">
+              <div class="terminal__bar">
+                <span></span><span></span><span></span>
+                <em>~/wan-adam — zsh</em>
               </div>
+              <pre class="terminal__body"><code data-terminal></code><span class="caret" aria-hidden="true"></span></pre>
+              <noscript><pre class="terminal__body"><code>$ whoami
+Senior Executive Software Developer</code></pre></noscript>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 bg-dark/80 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-dark/60 to-dark/90"></div>
-      <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center mb-14">
-          <p class="text-secondary font-semibold uppercase tracking-[0.2em] text-sm mb-3">Experience</p>
-          <h2 class="text-3xl md:text-4xl font-bold text-light">How I contribute to a project</h2>
-          <p class="max-w-2xl mx-auto mt-5 text-light/70">
-            Practical experience across client delivery, production maintenance,
-            cloud deployment, and collaborative development.
-          </p>
+        <a href="#stats" class="scroll-cue" aria-label="Scroll down">
+          <span class="scroll-cue__mouse"><span></span></span>
+          <span>scroll</span>
+        </a>
+      </section>
+
+      <!-- ============ STATS ============ -->
+      <section id="stats" class="stats" aria-label="Highlights">
+        <div class="container stats__grid">
+          <div class="stat reveal">
+            <span class="stat__num"><span data-count="2">2</span>+</span>
+            <span class="stat__label">years building production systems</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__num"><span data-count="7">7</span></span>
+            <span class="stat__label">systems shipped or maintained</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__num"><span data-count="2">2</span></span>
+            <span class="stat__label">national-scale platforms supported</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__num"><span data-count="27001">27001</span></span>
+            <span class="stat__label">ISO/IEC — Management Representative</span>
+          </div>
         </div>
+      </section>
 
-        <div class="max-w-5xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-8">
-          <article class="rounded-2xl border border-white/10 bg-white/5 p-8 scroll-animate opacity-0 translate-y-10 transition-all duration-700">
-            <div class="flex items-start gap-5">
-              <div class="shrink-0 rounded-xl bg-secondary/10 p-3 text-secondary">
-                <i class="fas fa-briefcase text-xl" aria-hidden="true"></i>
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="section">
+        <div class="container about">
+          <div class="about__copy">
+            <p class="kicker reveal"><span>01</span> About</p>
+            <h2 class="section-title reveal">Turning business requirements into <em>dependable software.</em></h2>
+            <p class="reveal">
+              I'm a detail-oriented web application developer with hands-on experience in Laravel, Vue.js and
+              MySQL. I've worked on existing production systems and greenfield products alike: diagnosing bugs,
+              shipping features, integrating third-party APIs and payments, and deploying releases.
+            </p>
+            <p class="reveal">
+              Today I'm a Senior Executive Software Developer at Netsmart, where I serve as the Management
+              Representative for ISO/IEC 27001. I coordinate the information security management system and
+              shape system mockups and technical sections for tender submissions.
+            </p>
+            <p class="reveal">
+              I care about maintainable code, secure releases and interfaces that non-technical users can run on their own.
+            </p>
+
+            <div class="edu">
+              <h3 class="edu__title reveal">Education</h3>
+              <article class="edu__item reveal">
+                <span class="edu__year">2021 — 2025</span>
+                <div>
+                  <h4>Bachelor of Computer Science (Web Technology) with Honours</h4>
+                  <p>Universiti Tun Hussein Onn Malaysia · FYP: Training Record Management System</p>
+                </div>
+              </article>
+              <article class="edu__item reveal">
+                <span class="edu__year">2018 — 2021</span>
+                <div>
+                  <h4>Diploma of Electrical Engineering (Computer)</h4>
+                  <p>Politeknik Sultan Mizan Zainal Abidin · FYP: Smart Door Lock with Arduino</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="about__visual reveal">
+            <div class="editor">
+              <div class="editor__bar">
+                <span></span><span></span><span></span>
+                <em>Developer.php</em>
               </div>
-              <div>
-                <p class="text-sm font-semibold text-secondary mb-2">Client and internship work</p>
-                <h3 class="text-2xl font-bold text-light">Full-Stack Web Development</h3>
-                <p class="mt-4 leading-relaxed text-light/75">
-                  Built new applications and contributed fixes and enhancements
-                  to existing Laravel systems, including procurement,
-                  registration, content management, HR, and e-commerce products.
-                </p>
-                <ul class="mt-6 space-y-3 text-light/75">
-                  <li class="flex gap-3"><i class="fas fa-check mt-1 text-secondary" aria-hidden="true"></i><span>Translated business requirements into maintainable application features.</span></li>
-                  <li class="flex gap-3"><i class="fas fa-check mt-1 text-secondary" aria-hidden="true"></i><span>Integrated REST APIs and Stripe and SenangPay payment workflows.</span></li>
-                  <li class="flex gap-3"><i class="fas fa-check mt-1 text-secondary" aria-hidden="true"></i><span>Worked with Git and Agile practices in a cross-functional teams.</span></li>
+<pre class="editor__code"><code><span class="t-k">final class</span> <span class="t-c">Developer</span> <span class="t-k">extends</span> <span class="t-c">Engineer</span>
+{
+    <span class="t-k">public string</span> <span class="t-v">$name</span>  = <span class="t-s">'Wan Mohamad Adam'</span>;
+    <span class="t-k">public string</span> <span class="t-v">$role</span>  = <span class="t-s">'Senior Executive Software Developer'</span>;
+    <span class="t-k">public string</span> <span class="t-v">$based</span> = <span class="t-s">'Selangor, MY'</span>;
+
+    <span class="t-k">public array</span> <span class="t-v">$stack</span> = [
+        <span class="t-s">'backend'</span>  =&gt; [<span class="t-s">'Laravel'</span>, <span class="t-s">'Livewire'</span>, <span class="t-s">'PHP'</span>, <span class="t-s">'MySQL'</span>],
+        <span class="t-s">'frontend'</span> =&gt; [<span class="t-s">'Vue'</span>, <span class="t-s">'Inertia'</span>, <span class="t-s">'React'</span>, <span class="t-s">'Next.js'</span>],
+        <span class="t-s">'delivery'</span> =&gt; [<span class="t-s">'Git'</span>, <span class="t-s">'AWS'</span>, <span class="t-s">'Agile'</span>],
+    ];
+
+    <span class="t-k">public function</span> <span class="t-f">ship</span>(<span class="t-c">Requirement</span> <span class="t-v">$req</span>): <span class="t-c">Release</span>
+    {
+        <span class="t-k">return</span> <span class="t-v">$this</span>-&gt;<span class="t-f">design</span>(<span class="t-v">$req</span>)
+            -&gt;<span class="t-f">build</span>()
+            -&gt;<span class="t-f">secure</span>(<span class="t-c">ISO</span>::<span class="t-v">IEC_27001</span>)
+            -&gt;<span class="t-f">deploy</span>();
+    }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section id="experience" class="section section--alt">
+        <div class="container">
+          <p class="kicker reveal"><span>02</span> Experience</p>
+          <h2 class="section-title reveal">Where I've <em>shipped.</em></h2>
+
+          <div class="timeline">
+            <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
+
+            <article class="tl-item reveal">
+              <span class="tl-item__dot" aria-hidden="true"></span>
+              <div class="tl-item__meta">
+                <span class="tl-item__date">Mar 2026 — Present</span>
+                <span class="badge badge--live"><span class="pulse-dot"></span> Current</span>
+              </div>
+              <div class="tl-item__card">
+                <h3>Senior Executive Software Developer</h3>
+                <p class="tl-item__org">Netsmart Sdn. Bhd.</p>
+                <ul>
+                  <li>Management Representative (MR) for <strong>ISO/IEC 27001</strong>: coordinating preparation and maintaining ISMS documentation.</li>
+                  <li>Create system mockups for tender submissions and client proposals, translating requirements into screens and user flows.</li>
+                  <li>Write technical sections of tenders, mapping each specification to how the proposed system meets it.</li>
                 </ul>
-              </div>
-            </div>
-          </article>
-
-          <div class="grid gap-8">
-            <article class="rounded-2xl border border-white/10 bg-white/5 p-7 scroll-animate opacity-0 translate-y-10 transition-all duration-700">
-              <h3 class="text-xl font-bold text-light mb-3">Cloud & delivery</h3>
-              <p class="text-light/75 leading-relaxed">Provisioned and deployed Laravel and Next.js applications using EC2, RDS, and Route 53, with practical server and release-workflow experience.</p>
-              <div class="flex flex-wrap gap-2 mt-5">
-                <span class="rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary">AWS</span>
-                <span class="rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary">Deployment</span>
-                <span class="rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary">CI/CD</span>
+                <div class="tags"><span>ISO/IEC 27001</span><span>ISMS</span><span>Solution design</span><span>Tendering</span></div>
               </div>
             </article>
-            <article class="rounded-2xl border border-white/10 bg-white/5 p-7 scroll-animate opacity-0 translate-y-10 transition-all duration-700">
-              <h3 class="text-xl font-bold text-light mb-3">Core stack</h3>
-              <p class="text-light/75 leading-relaxed">Laravel, PHP, MySQL, Livewire, Inertia, Vue.js, React, Next.js, JavaScript, Git, and REST APIs.</p>
-              <p class="mt-4 text-sm text-light/55">Selected for each project based on its product and maintenance needs.</p>
+
+            <article class="tl-item reveal">
+              <span class="tl-item__dot" aria-hidden="true"></span>
+              <div class="tl-item__meta">
+                <span class="tl-item__date">Mar 2025 — Jul 2025</span>
+              </div>
+              <div class="tl-item__card">
+                <h3>PHP Programmer</h3>
+                <p class="tl-item__org">Invenico Asia Sdn. Bhd.</p>
+                <ul>
+                  <li>Enhanced and maintained the <strong>MPRC procurement system</strong> for Malaysia Petroleum Resources Corporation.</li>
+                  <li>Maintained <strong>Sistem Maklumat Bersepadu Pengakap</strong>, the national scouting information system.</li>
+                  <li>Debugging, feature improvements and deployment updates for reliability in production.</li>
+                </ul>
+                <div class="tags"><span>Laravel</span><span>MySQL</span><span>SenangPay</span><span>AWS</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal">
+              <span class="tl-item__dot" aria-hidden="true"></span>
+              <div class="tl-item__meta">
+                <span class="tl-item__date">Aug 2024 — Feb 2025</span>
+              </div>
+              <div class="tl-item__card">
+                <h3>System Analyst Intern</h3>
+                <p class="tl-item__org">MZR Global Sdn. Bhd.</p>
+                <ul>
+                  <li>Developed and enhanced <strong>Opih</strong>, a Livewire-based HRMS and job portal: postings, candidate management and interview scheduling.</li>
+                  <li>Designed the relational schema and data flows in MySQL.</li>
+                </ul>
+                <div class="tags"><span>Laravel Livewire</span><span>MySQL</span><span>HRMS</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal">
+              <span class="tl-item__dot" aria-hidden="true"></span>
+              <div class="tl-item__meta">
+                <span class="tl-item__date">Freelance</span>
+              </div>
+              <div class="tl-item__card">
+                <h3>Full-Stack Developer</h3>
+                <p class="tl-item__org">Independent clients</p>
+                <ul>
+                  <li>Integrated <strong>IMF commodity data APIs</strong> into GCSG Grosvenor's website with React.</li>
+                  <li>Built a Laravel Inertia + Vue CMS so a company team could manage pages and media without developer help.</li>
+                </ul>
+                <div class="tags"><span>React</span><span>REST API</span><span>Inertia</span><span>Vue</span></div>
+              </div>
             </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Work Section -->
-    <section id="work" class="py-20 bg-dark/70 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-dark/50 to-dark/80"></div>
-      <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 relative inline-block text-light">
-            <span class="relative z-10"
-              >Selected <span class="text-secondary">Projects</span></span
-            >
-            <span
-              class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-primary/30 to-secondary/30 -z-0"
-            ></span>
-          </h2>
-          <div
-            class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"
-          ></div>
-          <p class="max-w-2xl mx-auto mt-6 text-light/70">
-            Real client, production-maintenance, and academic work. Each case
-            study explains the product context, contribution, and technology.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- IMF Data Integration -->
-          <div
-            class="project-card group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/imf-data.png"
-                alt="IMF Data Integration"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="project-details p-6"
-            >
-              <div>
-                <p class="text-sm font-semibold text-secondary mb-2">Freelance · API integration · React</p>
-                <h3 class="text-xl font-bold text-white mb-2">
-                  IMF Data Integration
-                </h3>
-                <p class="text-light/70 mb-4">
-                  Integrated IMF commodity data and transformed it into combined and individual charts with selectable timeframes.
-                </p>
-                <a
-                  href="imf-integration.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- Syaliarisa -->
-          <div
-            class="project-card group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/syaliarisa-new.png"
-                alt="SYALIARISA"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="project-details p-6"
-            >
-              <div>
-                <p class="text-sm font-semibold text-secondary mb-2">Freelance · Laravel CMS</p>
-                <h3 class="text-xl font-bold text-white mb-2">
-                  Syaliarisa Sdn Bhd
-                </h3>
-                <p class="text-light/70 mb-4">Built a client CMS for managing pages, images, and media without technical assistance.</p>
-                <a
-                  href="syaliarisa.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- MPRC -->
-          <div
-            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/mprc-new.png"
-                alt="MPRC"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div class="project-details p-6">
-              <div>
-                <p class="text-sm font-semibold text-secondary mb-2">Production maintenance · Laravel · AWS</p>
-                <h3 class="text-xl font-bold text-white mb-2">
-                  Malaysia Petroleum Resources Corporation
-                </h3>
-                <p class="text-light/70 mb-4">Maintained and fixed defects in a procurement platform supporting vendor, contract, and approval workflows.</p>
-                <a
-                  href="mprc.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- SMBP -->
-          <div
-            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/smbp.png"
-                alt="SMBP"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
-            >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
-                <h3 class="text-xl font-bold text-white mb-2">
-                  Sistem Maklumat Bersepadu Pengakap Malaysia
-                </h3>
-                <p class="text-light/70 mb-4">Implemented fixes and enhancements for a Laravel registration system with SenangPay and AWS deployment.</p>
-                <a
-                  href="smbp.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- Student Storage -->
-          <!-- <div
-            class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition duration-500 animate-fade-in"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/semstore.png"
-                alt="Sport Shop"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6"
-            >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
-                <h3 class="text-xl font-bold text-white mb-2">Student Storage Services</h3>
-                <p class="text-gray-200 mb-4">Web portal</p>
-                <a
-                  href="portal.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div> -->
-          <!-- Sport Shop -->
-          <div
-            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/sportshop.png"
-                alt="Sport Shop"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
-            >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
-                <h3 class="text-xl font-bold text-white mb-2">Sport Shop</h3>
-                <p class="text-light/70 mb-4">Built an e-commerce workflow with product management, customer accounts, orders, and Stripe payments.</p>
-                <a
-                  href="ecommerce.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Opih -->
-          <div
-            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/opih2.png"
-                alt="Opih"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
-            >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
-                <h3 class="text-xl font-bold text-white mb-2">Opih</h3>
-                <p class="text-gray-200 mb-4">
-                  Human-resource workflows for employee data, recruitment, and administrative processes.
-                </p>
-                <a
-                  href="opih.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Training Management System -->
-          <div
-            class="project-card group rounded-xl shadow-lg hover:shadow-2xl transition duration-500 scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            <div class="h-64 overflow-hidden">
-              <img
-                src="img/trms.png"
-                alt="Training Management System"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-              />
-            </div>
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-500 flex items-end p-6"
-            >
-              <div
-                class="transform translate-y-4 group-hover:translate-y-0 transition duration-500"
-              >
-                <h3 class="text-xl font-bold text-white mb-2">
-                  Training Management System
-                </h3>
-                <p class="text-light/70 mb-4">Final-year project for managing training programs, employee development, records, and permissions.</p>
-                <a
-                  href="training.html"
-                  class="inline-flex items-center gap-2 font-semibold text-secondary hover:text-sky-300 transition"
-                  >Read case study <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a
-                >
-              </div>
-            </div>
+      <!-- ============ STACK MARQUEE ============ -->
+      <section class="stack" aria-label="Technology stack">
+        <div class="marquee" data-direction="left">
+          <div class="marquee__track">
+            <span><i class="fab fa-laravel"></i> Laravel</span>
+            <span><i class="fab fa-php"></i> PHP</span>
+            <span><i class="fab fa-vuejs"></i> Vue.js</span>
+            <span><i class="fab fa-react"></i> React</span>
+            <span><i class="fas fa-n"></i> Next.js</span>
+            <span><i class="fab fa-js"></i> JavaScript</span>
+            <span><i class="fas fa-code"></i> TypeScript</span>
+            <span><i class="fas fa-bolt"></i> Livewire</span>
+            <span><i class="fas fa-link"></i> Inertia</span>
+            <span><i class="fas fa-wind"></i> Tailwind CSS</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-dark/60 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-dark/40 to-dark/70"></div>
-      <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 relative inline-block text-light">
-            <span class="relative z-10"
-              >Get In <span class="text-primary">Touch</span></span
-            >
-            <span
-              class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-primary/30 to-secondary/30 -z-0"
-            ></span>
-          </h2>
-          <div
-            class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"
-          ></div>
-          <p class="max-w-2xl mx-auto mt-6 text-light/70">
-            Feel free to reach out for collaborations or just a friendly hello.
-          </p>
-        </div>
-
-        <div
-          class="max-w-4xl mx-auto bg-glass/10 backdrop-blur-xl rounded-xl shadow-2xl overflow-hidden border border-light/10"
-        >
-          <div class="md:flex">
-            <div
-              class="md:w-1/2 bg-gradient-to-br from-primary/10 to-secondary/10 backdrop-blur-sm p-12 text-light scroll-animate opacity-0 translate-y-10 transition-all duration-1000"
-            >
-              <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
-              <p class="mb-8">
-                If you'd like to discuss a project or collaboration, feel free
-                to reach out to me! I'm open to both freelance opportunities and
-                full-time roles.
-              </p>
-
-              <div class="space-y-6">
-                <div class="flex items-start">
-                  <div class="bg-white/20 p-3 rounded-lg mr-4">
-                    <i class="fas fa-envelope"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-semibold text-secondary">Email</h4>
-                    <a href="mailto:wanadam16@gmail.com" class="hover:underline"
-                      >wanadam16@gmail.com</a
-                    >
-                  </div>
-                </div>
-
-                <div class="flex items-start">
-                  <div class="bg-white/20 p-3 rounded-lg mr-4">
-                    <i class="fab fa-linkedin-in"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-semibold text-secondary">LinkedIn</h4>
-                    <a
-                      href="https://www.linkedin.com/in/wan-adam-66a37b170/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="hover:underline"
-                      >linkedin.com/in/wan-adam-66a37b170/</a
-                    >
-                  </div>
-                </div>
-
-                <div class="flex items-start">
-                  <div class="bg-white/20 p-3 rounded-lg mr-4">
-                    <i class="fab fa-github"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-semibold text-secondary">GitHub</h4>
-                    <a
-                      href="https://github.com/wanadam00"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="hover:underline"
-                      >github.com/wanadam00</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="md:w-1/2 p-12 scroll-animate opacity-0 translate-y-10 transition-all duration-1000">
-              <form
-                action="https://formsubmit.co/wanadam16@gmail.com"
-                method="POST"
-                class="space-y-6"
-              >
-                <!-- Optional hidden inputs -->
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-                <!-- <input
-                  type="hidden"
-                  name="_next"
-                  value="https://yourwebsite.com/thank-you.html"
-                /> -->
-                <input
-                  type="hidden"
-                  name="_subject"
-                  value="New Contact Form Submission"
-                />
-
-                <div>
-                  <label
-                    for="name"
-                    class="block text-light font-medium mb-2"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    class="w-full px-4 py-3 bg-glass/10 backdrop-blur-sm border border-light/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-light placeholder-light/50"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    for="email"
-                    class="block text-light font-medium mb-2"
-                  >
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    class="w-full px-4 py-3 bg-glass/10 backdrop-blur-sm border border-light/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-light placeholder-light/50"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    for="subject"
-                    class="block text-light font-medium mb-2"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    required
-                    class="w-full px-4 py-3 bg-glass/10 backdrop-blur-sm border border-light/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-light placeholder-light/50"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    for="message"
-                    class="block text-light font-medium mb-2"
-                  >
-                    Your Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows="4"
-                    required
-                    class="w-full px-4 py-3 bg-glass/10 backdrop-blur-sm border border-light/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-light placeholder-light/50"
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  class="w-full bg-secondary text-white py-3 px-6 rounded-lg font-medium hover:shadow-lg transition duration-300 transform hover:-translate-y-1"
-                >
-                  Send Message
-                </button>
-              </form>
-            </div>
+        <div class="marquee marquee--outline" data-direction="right">
+          <div class="marquee__track">
+            <span><i class="fas fa-database"></i> MySQL</span>
+            <span><i class="fab fa-aws"></i> AWS</span>
+            <span><i class="fab fa-git-alt"></i> Git</span>
+            <span><i class="fab fa-gitlab"></i> GitLab</span>
+            <span><i class="fab fa-node-js"></i> Node.js</span>
+            <span><i class="fab fa-stripe-s"></i> Stripe</span>
+            <span><i class="fas fa-plug"></i> REST APIs</span>
+            <span><i class="fas fa-mobile-screen"></i> NativePHP</span>
+            <span><i class="fas fa-shield-halved"></i> ISO 27001</span>
+            <span><i class="fas fa-bolt-lightning"></i> Vite</span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section id="work" class="section">
+        <div class="container">
+          <p class="kicker reveal"><span>03</span> Selected work</p>
+          <h2 class="section-title reveal">Systems real organisations <em>run on.</em></h2>
+
+          <div class="features">
+            <article class="feature">
+              <a href="mprc.html" class="feature__media tilt" aria-label="MPRC procurement platform case study">
+                <div class="browser">
+                  <div class="browser__bar"><span></span><span></span><span></span><em>Procurement System · MPRC</em></div>
+                  <div class="browser__screen"><img src="img/mprc-new.png" alt="MPRC procurement system login screen" loading="lazy" decoding="async" /></div>
+                </div>
+              </a>
+              <div class="feature__body reveal">
+                <span class="feature__index">01</span>
+                <p class="feature__tag">Invenico Asia · Production maintenance</p>
+                <h3>Malaysia Petroleum Resources Corporation: Procurement Platform</h3>
+                <p>Maintained and optimised the procurement system behind vendor, contract and approval workflows for a national petroleum agency.</p>
+                <ul class="checks">
+                  <li>Resolved backend defects and improved performance for smoother procurement operations</li>
+                  <li>Shipped feature improvements and deployment updates on a live system</li>
+                </ul>
+                <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>AWS</span></div>
+                <a href="mprc.html" class="link-arrow">Read case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </article>
+
+            <article class="feature feature--flip">
+              <a href="smbp.html" class="feature__media tilt" aria-label="Sistem Maklumat Bersepadu Pengakap case study">
+                <div class="browser">
+                  <div class="browser__bar"><span></span><span></span><span></span><em>Sistem Maklumat Bersepadu Pengakap</em></div>
+                  <div class="browser__screen"><img src="img/smbp.png" alt="Scouts Association of Malaysia system login screen" loading="lazy" decoding="async" /></div>
+                </div>
+              </a>
+              <div class="feature__body reveal">
+                <span class="feature__index">02</span>
+                <p class="feature__tag">Invenico Asia · National registration</p>
+                <h3>Persekutuan Pengakap Malaysia: Integrated Information System</h3>
+                <p>Enhanced and maintained the national scouting information system that handles member registration and payments across Malaysia.</p>
+                <ul class="checks">
+                  <li>Fixed bugs and improved performance and data handling for stability</li>
+                  <li>Worked on SenangPay payment flows and AWS deployment</li>
+                </ul>
+                <div class="tags"><span>Laravel</span><span>MySQL</span><span>SenangPay</span><span>AWS</span></div>
+                <a href="smbp.html" class="link-arrow">Read case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </article>
+
+            <article class="feature">
+              <a href="imf-integration.html" class="feature__media tilt" aria-label="IMF data integration case study">
+                <div class="browser">
+                  <div class="browser__bar"><span></span><span></span><span></span><em>GCSG Grosvenor · Indices</em></div>
+                  <div class="browser__screen"><img src="img/imf-data.png" alt="Commodity index charts for crude oil, natural gas and coal" loading="lazy" decoding="async" /></div>
+                </div>
+              </a>
+              <div class="feature__body reveal">
+                <span class="feature__index">03</span>
+                <p class="feature__tag">Freelance · API integration · Data viz</p>
+                <h3>IMF Commodity Data Integration</h3>
+                <p>Integrated IMF data APIs into a client website, automatically retrieving the Coal, Natural Gas and Crude Oil indices.</p>
+                <ul class="checks">
+                  <li>Combined and per-commodity charts with selectable frequency and timeframe</li>
+                  <li>Data synchronisation, error handling and performance tuning</li>
+                </ul>
+                <div class="tags"><span>React</span><span>REST API</span><span>Charts</span></div>
+                <a href="imf-integration.html" class="link-arrow">Read case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead reveal">More projects</h3>
+          <div class="minis">
+            <a href="syaliarisa.html" class="mini reveal">
+              <div class="mini__img"><img src="img/syaliarisa-new.png" alt="Syaliarisa company website" loading="lazy" decoding="async" /></div>
+              <div class="mini__body">
+                <p class="mini__tag">Freelance · CMS</p>
+                <h4>Syaliarisa Sdn Bhd</h4>
+                <p>Company website with an admin CMS for pages, images and media, run by non-technical staff.</p>
+                <div class="tags"><span>Inertia</span><span>Vue</span></div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
+            </a>
+            <a href="ecommerce.html" class="mini reveal">
+              <div class="mini__img"><img src="img/sportshop.png" alt="Sport Shop e-commerce application" loading="lazy" decoding="async" /></div>
+              <div class="mini__body">
+                <p class="mini__tag">E-commerce</p>
+                <h4>Sport Shop</h4>
+                <p>Product management, stock control, checkout and secure Stripe payments.</p>
+                <div class="tags"><span>Inertia</span><span>Stripe</span></div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
+            </a>
+            <a href="opih.html" class="mini reveal">
+              <div class="mini__img"><img src="img/opih2.png" alt="Opih HR management system" loading="lazy" decoding="async" /></div>
+              <div class="mini__body">
+                <p class="mini__tag">MZR Global · HRMS</p>
+                <h4>Opih</h4>
+                <p>Job postings, candidate review, interview scheduling, staff records and payroll.</p>
+                <div class="tags"><span>Livewire</span><span>MySQL</span></div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
+            </a>
+            <a href="training.html" class="mini reveal">
+              <div class="mini__img"><img src="img/trms.png" alt="Training Management System" loading="lazy" decoding="async" /></div>
+              <div class="mini__body">
+                <p class="mini__tag">Final-year project</p>
+                <h4>Training Management System</h4>
+                <p>Training programmes, employee development records and role-based permissions.</p>
+                <div class="tags"><span>Laravel</span><span>RBAC</span></div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section section--alt contact">
+        <div class="container">
+          <p class="kicker reveal"><span>04</span> Contact</p>
+          <h2 class="contact__title reveal">Let's build something <em>reliable.</em></h2>
+          <p class="contact__lead reveal">Open to software engineering roles and selected freelance work. I usually reply within a day.</p>
+
+          <div class="contact__grid">
+            <div class="contact__links">
+              <button type="button" class="contact-card reveal" data-copy="wanadam16@gmail.com">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <span><small>Email · click to copy</small><strong>wanadam16@gmail.com</strong></span>
+                <span class="contact-card__state" aria-live="polite"></span>
+              </button>
+              <a class="contact-card reveal" href="https://www.linkedin.com/in/wan-adam-66a37b170/" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                <span><small>LinkedIn</small><strong>in/wan-adam-66a37b170</strong></span>
+                <i class="fas fa-arrow-right contact-card__go" aria-hidden="true"></i>
+              </a>
+              <a class="contact-card reveal" href="https://github.com/wanadam00" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span><small>GitHub</small><strong>github.com/wanadam00</strong></span>
+                <i class="fas fa-arrow-right contact-card__go" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <form class="form reveal" action="https://formsubmit.co/wanadam16@gmail.com" method="POST">
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_subject" value="New Contact Form Submission" />
+              <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="form__row">
+                <div class="field">
+                  <input type="text" id="name" name="name" placeholder=" " required autocomplete="name" />
+                  <label for="name">Your name</label>
+                </div>
+                <div class="field">
+                  <input type="email" id="email" name="email" placeholder=" " required autocomplete="email" />
+                  <label for="email">Your email</label>
+                </div>
+              </div>
+              <div class="field">
+                <input type="text" id="subject" name="subject" placeholder=" " required />
+                <label for="subject">Subject</label>
+              </div>
+              <div class="field">
+                <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                <label for="message">Your message</label>
+              </div>
+              <button type="submit" class="btn btn--primary btn--block magnetic">Send message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-glass/10 backdrop-blur-xl text-light border-t border-light/10">
-      <div class="container mx-auto px-6">
-        <div class="flex flex-col md:flex-row justify-between py-12">
-          <!-- Brand & About - Full width on mobile -->
-          <div class="mb-8 md:mb-0 w-full md:w-auto text-center md:text-left">
-            <a href="#home" class="text-2xl font-bold text-primary block mb-4">
-              WAN<span class="text-secondary">ADAM</span>
-            </a>
-            <p class="text-light/70 max-w-md mx-auto md:mx-0 mb-6">
-              Full-Stack Web Developer passionate about creating efficient,
-              scalable web applications with modern technologies and clean code.
-            </p>
-            <div class="flex space-x-4 justify-center md:justify-start">
-              <a
-                href="mailto:wanadam16@gmail.com"
-                class="text-light/70 hover:text-primary transition transform hover:scale-110"
-                aria-label="Email"
-              >
-                <i class="fas fa-envelope text-xl"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/wan-adam-66a37b170/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-light/70 hover:text-primary transition transform hover:scale-110"
-                aria-label="LinkedIn"
-              >
-                <i class="fab fa-linkedin-in text-xl"></i>
-              </a>
-              <a
-                href="https://github.com/wanadam00"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-light/70 hover:text-primary transition transform hover:scale-110"
-                aria-label="GitHub"
-              >
-                <i class="fab fa-github text-xl"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Quick Links - Centered on mobile -->
-          <div class="w-full md:w-auto text-center md:text-left">
-            <h3 class="text-lg font-semibold mb-4 text-light">Quick Links</h3>
-            <ul class="space-y-2">
-              <li>
-                <a
-                  href="#home"
-                  class="text-light/70 hover:text-primary transition block py-1"
-                  >Home</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#about"
-                  class="text-light/70 hover:text-primary transition block py-1"
-                  >About</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#experience"
-                  class="text-light/70 hover:text-primary transition block py-1"
-                  >Experience</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#work"
-                  class="text-light/70 hover:text-primary transition block py-1"
-                  >Work</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  class="text-light/70 hover:text-primary transition block py-1"
-                  >Contact</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Copyright - Proper spacing for mobile -->
-        <div class="border-t border-light/10 py-6 text-center text-light/60">
-          <p>&copy; 2026 Wan Adam. Built with HTML and Tailwind CSS.</p>
-        </div>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <a href="#home" class="brand"><span class="brand__mark">WA</span><span class="brand__name">wan<span>.adam</span></span></a>
+        <p>&copy; 2026 Wan Mohamad Adam. Hand-built with HTML, CSS &amp; GSAP.</p>
+        <a href="#home" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </footer>
-
-    <!-- Back to Top Button -->
-    <!-- <a
-      href="#home"
-      id="back-to-top"
-      aria-label="Back to top"
-      title="Back to top"
-      class="fixed bottom-8 right-8 bg-glass/10 backdrop-blur-md text-light p-3 rounded-full shadow-2xl opacity-0 invisible transition-all duration-300 border border-light/10 hover:border-primary/50 hover:bg-primary/20"
-    >
-      <i class="fas fa-arrow-up"></i>
-    </a> -->
-
-    <script>
-      // Smooth scrolling for navigation links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          const targetId = this.getAttribute("href");
-          if (!targetId || targetId === "#") return;
-
-          const targetElement = document.querySelector(targetId);
-
-          if (targetElement) {
-            e.preventDefault();
-            window.scrollTo({
-              top: targetElement.offsetTop - 80,
-              behavior: "smooth",
-            });
-          }
-        });
-      });
-
-      // Back to top button
-      window.addEventListener("scroll", function () {
-        const backToTopButton = document.getElementById("back-to-top");
-        if (window.pageYOffset > 300) {
-          backToTopButton.classList.remove("opacity-0", "invisible");
-          backToTopButton.classList.add("opacity-100", "visible");
-        } else {
-          backToTopButton.classList.remove("opacity-100", "visible");
-          backToTopButton.classList.add("opacity-0", "invisible");
-        }
-      });
-
-      // Animation on scroll
-      const animateOnScroll = function () {
-        const elements = document.querySelectorAll(".scroll-animate");
-
-        elements.forEach((element) => {
-          const elementPosition = element.getBoundingClientRect().top;
-          const windowHeight = window.innerHeight;
-
-          if (elementPosition < windowHeight - 100 && elementPosition > -element.offsetHeight) {
-            // In view
-            element.classList.remove("opacity-0", "translate-y-10");
-            element.classList.add("opacity-100", "translate-y-0");
-          }
-        });
-      };
-
-      // Initialize animations
-      window.addEventListener("load", animateOnScroll);
-      window.addEventListener("scroll", animateOnScroll);
-
-      // Active nav link on scroll
-      const navLinks = document.querySelectorAll('.nav-link');
-      const sections = document.querySelectorAll('section[id]');
-
-      function updateActiveNav() {
-        const scrollY = window.pageYOffset;
-
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop - 100;
-          const sectionHeight = section.offsetHeight;
-          const sectionId = section.getAttribute('id');
-
-          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-            navLinks.forEach(link => {
-              link.classList.remove('active');
-              if (link.getAttribute('href') === `#${sectionId}`) {
-                link.classList.add('active');
-              }
-            });
-          }
-        });
-      }
-
-      window.addEventListener('scroll', updateActiveNav);
-      window.addEventListener('load', updateActiveNav);
-
-      // Set active on click
-      navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-          navLinks.forEach(l => l.classList.remove('active'));
-          this.classList.add('active');
-        });
-      });
-    </script>
   </body>
 </html>
