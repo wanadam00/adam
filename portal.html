@@ -73,81 +73,67 @@
         transition: all 0.3s ease;
       }
     </style>
+    <!-- Site theme (shared with index.html) -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () { if (!window.__portfolioReady) d.classList.remove("motion", "is-loading"); }, 4000);
+      })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3EWA%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/portfolio.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
   </head>
 
   <body class="font-sans bg-dark text-light dark">
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <!-- Navigation -->
-    <nav
-      class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-glass/10 backdrop-blur-2xl shadow-2xl border border-white/20 rounded-full px-8 py-4 transition-all duration-300 hidden md:flex"
-    >
-      <div class="flex justify-center items-center">
-          <a
-            href="index.html"
-            class="text-xl font-bold text-primary mr-8 transition hover:text-secondary"
-          >
-            WAN<span class="text-secondary">ADAM</span>
-          </a>
 
-          <!-- Desktop Nav -->
-          <div class="flex space-x-6">
-            <a href="index.html#home" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Home</span
-              >
-            </a>
-            <a href="index.html#about" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >About</span
-              >
-            </a>
-            <a href="index.html#experience" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Experience</span
-              >
-            </a>
-            <a href="index.html#work" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Work</span
-              >
-            </a>
-            <a href="index.html#contact" class="nav-link group text-light hover:text-primary transition-colors duration-300">
-              <span
-                class="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary after:transition-all after:duration-300 group-hover:after:w-full"
-                >Contact</span
-              >
-            </a>
-          </div>
-        </div>
-    </nav>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <span class="cursor__label"></span>
+    </div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="topnav" aria-label="Primary">
+      <a href="index.html#home" class="brand" aria-label="Wan Adam — home">
+        <span class="brand__mark">WA</span>
+        <span class="brand__name">wan<span>.adam</span></span>
+      </a>
+      <nav class="topnav__links">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#work" class="nav-link active" aria-current="page">Work</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <a href="index.html#contact" class="btn btn--small btn--primary magnetic">Hire me <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </header>
 
     <!-- Bottom Navigation for Mobile -->
-    <nav class="mobile-dock md:hidden" aria-label="Mobile navigation">
-      <a href="index.html#home" class="nav-link text-center p-2" aria-label="Home" title="Home">
-        <i class="fas fa-home text-xl"></i>
-      </a>
-      <a href="index.html#about" class="nav-link text-center p-2" aria-label="About" title="About">
-        <i class="fas fa-user text-xl"></i>
-      </a>
-      <a href="index.html#experience" class="nav-link text-center p-2" aria-label="Experience" title="Experience">
-        <i class="fas fa-pencil-alt text-xl"></i>
-      </a>
-      <a href="index.html#work" class="nav-link text-center p-2" aria-label="Projects" title="Projects">
-        <i class="fas fa-code text-xl"></i>
-      </a>
-      <a href="index.html#contact" class="nav-link text-center p-2" aria-label="Contact" title="Contact">
-        <i class="fas fa-envelope text-xl"></i>
-      </a>
+    <nav class="mobile-dock" aria-label="Mobile navigation">
+      <a href="index.html#home" class="nav-link" aria-label="Home" title="Home"><i class="fas fa-home"></i></a>
+      <a href="index.html#about" class="nav-link" aria-label="About" title="About"><i class="fas fa-user"></i></a>
+      <a href="index.html#experience" class="nav-link" aria-label="Experience" title="Experience"><i class="fas fa-briefcase"></i></a>
+      <a href="index.html#work" class="nav-link active" aria-label="Projects" title="Projects"><i class="fas fa-code"></i></a>
+      <a href="index.html#contact" class="nav-link" aria-label="Contact" title="Contact"><i class="fas fa-envelope"></i></a>
     </nav>
 
     <!-- Project Header -->
     <header id="main-content" class="project-hero relative overflow-hidden pt-28 pb-24 text-light border-t border-light/10">
       <div class="container mx-auto px-6 relative z-10">
-        <div class="max-w-4xl mx-auto text-center animate-fade-in">
+        <div class="max-w-4xl mx-auto text-center">
           <nav aria-label="Breadcrumb" class="mb-6 flex items-center justify-center gap-2 text-sm text-light/60">
             <a href="index.html#home" class="hover:text-secondary transition">Home</a>
             <i class="fas fa-chevron-right text-[10px]" aria-hidden="true"></i>
@@ -200,7 +186,7 @@
     <section class="relative z-10 -mt-12 pb-16">
       <div class="container mx-auto px-6">
         <div
-          class="project-shot max-w-5xl mx-auto overflow-hidden rounded-2xl animate-slide-up"
+          class="project-shot max-w-5xl mx-auto overflow-hidden rounded-2xl"
         >
           <img
             src="img/semstore.png"
@@ -219,7 +205,7 @@
       <div class="container mx-auto px-6">
         <div class="max-w-4xl mx-auto">
           <div
-            class="project-content bg-white rounded-xl shadow-lg overflow-hidden animate-fade-in"
+            class="project-content bg-white rounded-xl shadow-lg overflow-hidden"
           >
             <!-- Overview -->
             <div class="p-8 md:p-12 border-b border-gray-200">
@@ -423,218 +409,21 @@
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-glass/10 backdrop-blur-xl text-light border-t border-light/10">
-      <div class="container mx-auto px-6">
-        <div class="flex flex-col md:flex-row justify-between py-12">
-          <!-- Brand & About - Full width on mobile -->
-          <div class="mb-8 md:mb-0 w-full md:w-auto text-center md:text-left">
-            <a href="index.html#home" class="text-2xl font-bold text-white block mb-4">
-              WAN<span class="text-primary">ADAM</span>
-            </a>
-            <p class="text-gray-400 max-w-md mx-auto md:mx-0 mb-6">
-              Full-Stack Web Developer passionate about creating efficient,
-              scalable web applications with modern technologies and clean code.
-            </p>
-            <div class="flex space-x-4 justify-center md:justify-start">
-              <a
-                href="mailto:wanadam16@gmail.com"
-                class="text-gray-400 hover:text-white transition transform hover:scale-110"
-                aria-label="Email"
-              >
-                <i class="fas fa-envelope text-xl"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/wan-adam-66a37b170/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gray-400 hover:text-white transition transform hover:scale-110"
-                aria-label="LinkedIn"
-              >
-                <i class="fab fa-linkedin-in text-xl"></i>
-              </a>
-              <a
-                href="https://github.com/wanadam00"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gray-400 hover:text-white transition transform hover:scale-110"
-                aria-label="GitHub"
-              >
-                <i class="fab fa-github text-xl"></i>
-              </a>
-            </div>
-          </div>
+    <section class="next-case-wrap" aria-label="Next case study">
+      <div class="container">
+        <a href="mprc.html" class="next-case" data-cursor="view" data-cursor-label="next()">
+          <span><small>Next case study</small><strong>MPRC Procurement Platform</strong></span>
+          <span class="next-case__arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
 
-          <!-- Quick Links - Centered on mobile -->
-          <div class="w-full md:w-auto text-center md:text-left">
-            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
-            <ul class="space-y-2">
-              <li>
-                <a
-                  href="index.html#home"
-                  class="text-gray-400 hover:text-white transition block py-1"
-                  >Home</a
-                >
-              </li>
-              <li>
-                <a
-                  href="index.html#about"
-                  class="text-gray-400 hover:text-white transition block py-1"
-                  >About</a
-                >
-              </li>
-              <li>
-                <a
-                  href="index.html#experience"
-                  class="text-gray-400 hover:text-white transition block py-1"
-                  >Experience</a
-                >
-              </li>
-              <li>
-                <a
-                  href="index.html#work"
-                  class="text-gray-400 hover:text-white transition block py-1"
-                  >Work</a
-                >
-              </li>
-              <li>
-                <a
-                  href="index.html#contact"
-                  class="text-gray-400 hover:text-white transition block py-1"
-                  >Contact</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Copyright - Proper spacing for mobile -->
-        <div class="border-t border-gray-800 py-6 text-center text-gray-400">
-          <p>&copy; 2026 Wan Adam. Built with HTML and Tailwind CSS.</p>
-        </div>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <a href="index.html#home" class="brand"><span class="brand__mark">WA</span><span class="brand__name">wan<span>.adam</span></span></a>
+        <p>&copy; 2026 Wan Mohamad Adam. Hand-built with HTML, CSS &amp; GSAP.</p>
+        <a href="#main-content" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </footer>
-
-    <script>
-      // Mobile menu toggle
-      const button = document.getElementById("mobile-menu-button");
-      const sidebar = document.getElementById("mobile-menu");
-      const overlay = document.getElementById("overlay");
-
-      const bar1 = document.getElementById("bar1");
-      const bar2 = document.getElementById("bar2");
-      const bar3 = document.getElementById("bar3");
-
-      button.addEventListener("click", () => {
-        const isOpen = sidebar.classList.contains("translate-x-0");
-
-        sidebar.classList.toggle("-translate-x-full");
-        sidebar.classList.toggle("translate-x-0");
-        overlay.classList.toggle("hidden");
-
-        // Animate hamburger to X
-        if (!isOpen) {
-          bar1.classList.add("rotate-45", "translate-y-2");
-          bar3.classList.add("-rotate-45", "-translate-y-2");
-          bar2.classList.add("opacity-0");
-        } else {
-          bar1.classList.remove("rotate-45", "translate-y-2");
-          bar3.classList.remove("-rotate-45", "-translate-y-2");
-          bar2.classList.remove("opacity-0");
-        }
-      });
-
-      overlay.addEventListener("click", () => {
-        sidebar.classList.add("-translate-x-full");
-        sidebar.classList.remove("translate-x-0");
-        overlay.classList.add("hidden");
-
-        // Reset icon
-        bar1.classList.remove("rotate-45", "translate-y-2");
-        bar3.classList.remove("-rotate-45", "-translate-y-2");
-        bar2.classList.remove("opacity-0");
-      });
-
-      // Smooth scrolling for navigation links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-
-          const targetId = this.getAttribute("href");
-          const targetElement = document.querySelector(targetId);
-
-          if (targetElement) {
-            window.scrollTo({
-              top: targetElement.offsetTop - 80,
-              behavior: "smooth",
-            });
-
-            // Close mobile menu if open
-            sidebar.classList.add("-translate-x-full");
-            sidebar.classList.remove("translate-x-0");
-            overlay.classList.add("hidden");
-
-            // Reset hamburger icon back to bars
-            bar1.classList.remove("rotate-45", "translate-y-2");
-            bar3.classList.remove("-rotate-45", "-translate-y-2");
-            bar2.classList.remove("opacity-0");
-          }
-        });
-      });
-
-      // Animation on scroll
-      const animateOnScroll = function () {
-        const elements = document.querySelectorAll(
-          ".animate-fade-in, .animate-slide-up"
-        );
-
-        elements.forEach((element) => {
-          const elementPosition = element.getBoundingClientRect().top;
-          const windowHeight = window.innerHeight;
-
-          if (elementPosition < windowHeight - 100) {
-            element.classList.add("opacity-100");
-          }
-        });
-      };
-
-      // Initialize animations
-      window.addEventListener("load", animateOnScroll);
-      window.addEventListener("scroll", animateOnScroll);
-
-      // Active nav link on scroll
-      const navLinks = document.querySelectorAll('.nav-link');
-      const sections = document.querySelectorAll('section[id]');
-
-      function updateActiveNav() {
-        const scrollY = window.pageYOffset;
-
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop - 100;
-          const sectionHeight = section.offsetHeight;
-          const sectionId = section.getAttribute('id');
-
-          if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-            navLinks.forEach(link => {
-              link.classList.remove('active');
-              if (link.getAttribute('href').includes(sectionId)) {
-                link.classList.add('active');
-              }
-            });
-          }
-        });
-      }
-
-      window.addEventListener('scroll', updateActiveNav);
-      window.addEventListener('load', updateActiveNav);
-
-      // Set active on click
-      navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-          navLinks.forEach(l => l.classList.remove('active'));
-          this.classList.add('active');
-        });
-      });
-    </script>
   </body>
 </html>

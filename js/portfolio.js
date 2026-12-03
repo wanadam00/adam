@@ -9,6 +9,8 @@
   const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
   const motion = root.classList.contains("motion") && hasGsap;
 
+  const isHome = !!$(".hero__title");
+
   if (!motion) root.classList.remove("motion", "is-loading");
 
   /* ------------------------------------------------------------------
@@ -19,6 +21,7 @@
   const navLinks = $$(".nav-link");
   const sections = $$("main section[id]");
   const setActive = () => {
+    if (!isHome) return; // case pages keep their static "Work" highlight
     const y = window.scrollY + window.innerHeight * 0.35;
     let current = "home";
     sections.forEach((s) => { if (s.offsetTop <= y) current = s.id; });
@@ -339,7 +342,7 @@
   const runPreloader = () => new Promise((resolve) => {
     const pre = $(".preloader");
     const count = $("[data-preload-count]");
-    if (!pre) { resolve(); return; }
+    if (!pre) { root.classList.remove("is-loading"); resolve(); return; }
     const o = { v: 0 };
     gsap.timeline({ onComplete: resolve })
       .to(o, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => { count.textContent = Math.round(o.v); } })
@@ -404,6 +407,8 @@
       gsap.fromTo(n, { y: 50 }, { y: -30, ease: "none", scrollTrigger: { trigger: n, start: "top bottom", end: "bottom top", scrub: true } });
     });
 
+    if (!isHome) return;
+
     // Editor slight rotation while scrolling
     gsap.fromTo(".editor", { rotationY: -10, rotationX: 6, transformPerspective: 1400 }, {
       rotationY: 0, rotationX: 0, ease: "none",
@@ -425,13 +430,33 @@
     });
   };
 
-  initCanvas();
+  // Case-study pages: mark content for reveal + 3D screenshot entrance
+  const initCase = () => {
+    $$(".project-content > div, .project-content .space-y-8 > div, .project-content .grid > div, .next-case")
+      .forEach((el) => el.classList.add("reveal"));
+    const shot = $(".project-shot");
+    if (shot) {
+      gsap.fromTo(shot, { rotationX: 16, y: 70, scale: 0.94, transformPerspective: 1400 }, {
+        rotationX: 0, y: 0, scale: 1, ease: "none",
+        scrollTrigger: { trigger: shot, start: "top bottom", end: "top 20%", scrub: 0.8 },
+      });
+    }
+  };
+  const playCaseIntro = () => {
+    gsap.from(".project-hero nav, .project-hero h1, .project-hero h1 + p, .project-hero .flex-wrap > *, .project-hero .mt-8", {
+      opacity: 0, y: 30, duration: 1, stagger: 0.06, ease: "expo.out",
+    });
+  };
+
+  if (isHome) initCanvas();
+  else initCase();
   initScroll();
   onScroll();
   window.addEventListener("load", () => ScrollTrigger.refresh());
 
   runPreloader().then(() => {
     if (lenis) lenis.start();
-    playHero();
+    if (isHome) playHero();
+    else playCaseIntro();
   });
 })();
