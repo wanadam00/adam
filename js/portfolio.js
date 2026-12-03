@@ -112,8 +112,27 @@
     }, 3000);
   };
 
+  // HR mockup wireframe: cycle through modules (sidebar, title, module chips, chart heights)
+  const startHrWire = () => {
+    const navs = $$(".hr-wire__nav");
+    const title = $("[data-hr-title]");
+    const chips = $$(".modules li");
+    const bars = $$(".hr-wire__chart i");
+    if (navs.length < 2 || !title) return;
+    let i = 0;
+    const show = (n) => {
+      navs.forEach((el, k) => el.classList.toggle("is-active", k === n));
+      chips.forEach((el, k) => el.classList.toggle("is-active", k === n));
+      title.textContent = navs[n].dataset.module;
+      bars.forEach((b) => b.style.setProperty("--h", `${25 + Math.round(Math.random() * 70)}%`));
+    };
+    show(0);
+    setInterval(() => { i = (i + 1) % navs.length; show(i); }, 2600);
+  };
+
   if (!motion) {
     renderTerminalInstant();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) startHrWire();
     setActive();
     window.addEventListener("scroll", setActive, { passive: true });
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) startRotator();
@@ -448,7 +467,7 @@
     });
   };
 
-  if (isHome) initCanvas();
+  if (isHome) { initCanvas(); startHrWire(); }
   else initCase();
   initScroll();
   onScroll();
