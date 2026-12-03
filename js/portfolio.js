@@ -172,6 +172,50 @@
     window.addEventListener("pointermove", (e) => { glow.classList.add("is-on"); gx(e.clientX); gy(e.clientY); }, { passive: true });
     document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
 
+    // Custom cursor: dot follows instantly, bracket frame trails behind
+    const cursor = $(".cursor");
+    const dot = $(".cursor-dot");
+    const label = $(".cursor__label");
+    if (cursor && dot) {
+      root.classList.add("has-cursor");
+      const cx = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3" });
+      const cy = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3" });
+      const dx = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3" });
+      const dy = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3" });
+      const setVisible = (on) => { cursor.classList.toggle("is-visible", on); dot.classList.toggle("is-visible", on); };
+
+      window.addEventListener("pointermove", (e) => {
+        setVisible(true);
+        cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY);
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => setVisible(false));
+      window.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
+      window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
+
+      const setState = (target) => {
+        const text = target?.closest("input, textarea, select");
+        const view = target?.closest("[data-cursor='view']");
+        const hover = target?.closest("a, button, [data-cursor-label], label");
+        const labelled = target?.closest("[data-cursor-label]");
+        cursor.classList.toggle("is-text", !!text);
+        dot.classList.toggle("is-text", !!text);
+        cursor.classList.toggle("is-view", !!view);
+        cursor.classList.toggle("is-hover", !!hover && !view && !text);
+        dot.classList.toggle("is-hover", !!(hover || view) && !text);
+        const l = labelled?.dataset.cursorLabel || "";
+        cursor.classList.toggle("has-label", !!l && !text);
+        if (l && label.textContent !== l && !label.dataset.locked) label.textContent = l;
+      };
+      document.addEventListener("pointerover", (e) => setState(e.target));
+
+      // "copy()" → "copied ✓" feedback
+      $$("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
+        label.textContent = "copied ✓";
+        label.dataset.locked = "1";
+        setTimeout(() => { delete label.dataset.locked; label.textContent = btn.dataset.cursorLabel || ""; }, 1600);
+      }));
+    }
+
     // Magnetic buttons
     $$(".magnetic").forEach((el) => {
       const mx = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3" });
