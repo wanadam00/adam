@@ -427,7 +427,7 @@ html.js .timeline__fill { transform: scaleY(0); }
 .tl-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 @media (min-width: 900px) { .tl-item__meta { flex-direction: column; align-items: flex-start; padding-top: 0.15rem; } }
 .tl-item__date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
-.badge { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.68rem; }
+.badge { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; }
 .badge--live { color: var(--accent-3); background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.2); }
 .badge--live .pulse-dot { width: 6px; height: 6px; }
 
@@ -652,6 +652,31 @@ html.js.motion .hero-in { opacity: 0; transform: translateY(24px); }
   .chip--a { left: -6%; } .chip--b { right: -8%; } .chip--c { left: -10%; } .chip--d { right: -12%; }
   .terminal__body { min-height: 10.5rem; font-size: 0.74rem; }
   .footer__inner { justify-content: center; text-align: center; }
+}
+
+/* Small phones: let the rotating role wrap instead of running off-screen */
+@media (max-width: 480px) {
+  .rotator { width: 100%; }
+  .rotator__word { white-space: normal; }
+}
+
+/* Touch devices: no hover, so show hover-only affordances, give press feedback,
+   and keep every tap target at least 44px */
+@media (hover: none) {
+  .mini__go { opacity: 1; transform: none; }
+  .mini:hover, .contact-card:hover, .to-top:hover { transform: none; }
+  .btn, .mini, .contact-card, .next-case, .tl-item__card, .to-top, .link-arrow {
+    transition-property: transform, background, border-color, color, box-shadow;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active, .mini:active, .contact-card:active, .next-case:active, .to-top:active { transform: scale(0.97); }
+}
+@media (pointer: coarse) {
+  .brand, .link-arrow { min-height: 44px; }
+  .link-arrow { padding-block: 0.6rem; }
+  .topnav__links .nav-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn--small { min-height: 44px; }
+  .to-top { width: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

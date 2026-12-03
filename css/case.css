@@ -121,3 +121,8 @@ body .project-content a:not(.btn) { color: var(--accent); }
   border: 1px solid var(--line-2); color: var(--accent); transition: transform 0.5s var(--ease), background 0.4s, color 0.4s;
 }
 .next-case:hover .next-case__arrow { transform: translateX(6px) rotate(-45deg); background: var(--accent); color: #05070b; }
+
+/* Touch: comfortable breadcrumb tap targets */
+@media (pointer: coarse) {
+  body .project-hero nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.35rem; }
+}
