@@ -136,7 +136,7 @@
   const revealBatch = (gsap, els, vars) => {
     const passed = els.filter((e) => e.getBoundingClientRect().bottom <= 0);
     const rest = els.filter((e) => !passed.includes(e));
-    if (passed.length) gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+    if (passed.length) gsap.set(passed, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, overwrite: true });
     if (rest.length) gsap.to(rest, { opacity: 1, stagger: Math.min(0.09, 0.6 / rest.length), overwrite: true, ...vars });
   };
 
@@ -197,6 +197,7 @@
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: "power3.out" });
+  if (!isHome) prepareCase();
 
   // Smooth scroll
   let lenis = null;
@@ -342,7 +343,7 @@
     const canvas = $(".hero__canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const hero = $(".hero");
+    const hero = canvas.parentElement; // .hero on home, .project-hero on case pages
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w, h, pts = [], running = true;
     const mouse = { x: -9999, y: -9999 };
@@ -500,25 +501,139 @@
     });
   };
 
-  // Case-study pages: mark content for reveal + 3D screenshot entrance
+  // Case-study pages, step 1 (runs before cursor/magnetic/tilt setup): inject hero
+  // background layers, split the title into characters, and tag interactive elements.
+  function prepareCase() {
+    const hero = $(".project-hero");
+    if (hero) {
+      hero.insertAdjacentHTML("afterbegin",
+        '<canvas class="hero__canvas" aria-hidden="true"></canvas>' +
+        '<div class="orb orb--a" aria-hidden="true"></div><div class="orb orb--b" aria-hidden="true"></div>');
+    }
+    const h1 = $(".project-hero h1");
+    if (h1) {
+      const text = h1.textContent.trim().replace(/\s+/g, " ");
+      h1.setAttribute("aria-label", text);
+      h1.textContent = "";
+      text.split(" ").forEach((word, wi) => {
+        if (wi > 0) h1.appendChild(document.createTextNode(" "));
+        const w = document.createElement("span");
+        w.className = "word";
+        w.setAttribute("aria-hidden", "true");
+        [...word].forEach((ch) => {
+          const c = document.createElement("span");
+          c.className = "char";
+          c.textContent = ch;
+          w.appendChild(c);
+        });
+        h1.appendChild(w);
+      });
+    }
+    const live = $(".project-hero .mt-8 a");
+    if (live) { live.classList.add("magnetic"); live.dataset.cursorLabel = "visit()"; }
+    const shot = $(".project-shot");
+    if (shot && shot.parentElement) shot.parentElement.classList.add("tilt");
+  }
+
+  // Case-study pages, step 2: scroll-driven choreography
   const initCase = () => {
-    $$(".project-content > div, .project-content .space-y-8 > div, .project-content .grid > div, .next-case")
-      .forEach((el) => el.classList.add("reveal"));
+    $$(".project-content > div, .next-case").forEach((el) => el.classList.add("reveal"));
+
+    // Screenshot: 3D straighten on approach + image drifting inside its frame
     const shot = $(".project-shot");
     if (shot) {
       gsap.fromTo(shot, { rotationX: 16, y: 70, scale: 0.94, transformPerspective: 1400 }, {
         rotationX: 0, y: 0, scale: 1, ease: "none",
         scrollTrigger: { trigger: shot, start: "top bottom", end: "top 20%", scrub: 0.8 },
       });
+      const img = $("img", shot);
+      if (img) {
+        gsap.fromTo(img, { scale: 1.12, yPercent: -5 }, {
+          yPercent: 5, ease: "none",
+          scrollTrigger: { trigger: shot, start: "top bottom", end: "bottom top", scrub: true },
+        });
+      }
+    }
+
+    // Hero content drifts up and fades as you scroll past it
+    gsap.to(".project-hero > .container", {
+      yPercent: -14, opacity: 0.25, ease: "none",
+      scrollTrigger: { trigger: ".project-hero", start: "top top", end: "bottom top", scrub: true },
+    });
+
+    // Section headings: wipe in from the left, marker pops
+    $$(".project-content h2").forEach((h2) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: h2, start: "top 88%", once: true } });
+      tl.fromTo(h2, { clipPath: "inset(0 100% 0 0)", x: -24 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 1.1, ease: "expo.out" });
+      const dot = h2.querySelector("span");
+      if (dot) tl.from(dot, { scale: 0, rotation: -180, duration: 0.7, ease: "back.out(3)" }, 0.15);
+    });
+
+    // Overview paragraph lights up word by word with scroll
+    const overview = $(".project-content > div:first-child p");
+    if (overview) {
+      const words = [];
+      [...overview.childNodes].forEach((node) => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const s = document.createElement("span");
+            s.textContent = part;
+            words.push(s);
+            frag.appendChild(s);
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) words.push(node);
+      });
+      gsap.fromTo(words, { opacity: 0.18 }, {
+        opacity: 1, stagger: 0.08, ease: "none",
+        scrollTrigger: { trigger: overview, start: "top 82%", end: "bottom 50%", scrub: true },
+      });
+    }
+
+    // Feature rows slide in alternately from left and right
+    const rows = $$(".project-content .space-y-8 > div");
+    rows.forEach((row, i) => gsap.set(row, { opacity: 0, x: i % 2 ? 60 : -60 }));
+    ScrollTrigger.batch(rows, { start: "top 90%", once: true, onEnter: (els) => revealBatch(gsap, els, { x: 0, duration: 1, ease: "expo.out" }) });
+
+    // Tech tiles pop in, icons spin into place
+    const tiles = $$(".project-content .grid > div");
+    gsap.set(tiles, { opacity: 0, scale: 0.8, y: 30 });
+    ScrollTrigger.batch(tiles, { start: "top 92%", once: true, onEnter: (els) => revealBatch(gsap, els, { y: 0, scale: 1, duration: 0.8, ease: "back.out(1.8)" }) });
+    const icons = $$(".project-content .grid > div i");
+    gsap.set(icons, { rotation: -120, scale: 0.4 });
+    ScrollTrigger.batch(icons, { start: "top 92%", once: true, onEnter: (els) => revealBatch(gsap, els, { rotation: 0, scale: 1, duration: 1, ease: "elastic.out(1, 0.5)" }) });
+
+    // Next case study: title rises, glow follows the pointer
+    const next = $(".next-case");
+    if (next) {
+      gsap.from(next.querySelectorAll("small, strong, .next-case__arrow"), {
+        y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: "expo.out",
+        scrollTrigger: { trigger: next, start: "top 90%", once: true },
+      });
+      if (finePointer) {
+        next.addEventListener("pointermove", (e) => {
+          const r = next.getBoundingClientRect();
+          next.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          next.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      }
     }
   };
+
   const playCaseIntro = () => {
-    gsap.from(".project-hero nav, .project-hero h1, .project-hero h1 + p, .project-hero .flex-wrap > *, .project-hero .mt-8", {
-      opacity: 0, y: 30, duration: 1, stagger: 0.06, ease: "expo.out",
-    });
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    tl.from(".project-hero nav[aria-label='Breadcrumb']", { opacity: 0, y: -16, duration: 0.8 })
+      .from(".project-hero h1 .char", { yPercent: 120, opacity: 0, rotate: 10, duration: 1, stagger: 0.018 }, 0.1)
+      .from(".project-hero h1 + p", { opacity: 0, y: 24, duration: 1 }, 0.45)
+      .from(".project-hero .flex-wrap > *", { opacity: 0, scale: 0.6, y: 16, duration: 0.7, stagger: 0.06, ease: "back.out(2.2)" }, 0.6)
+      .from(".project-hero .mt-8", { opacity: 0, y: 20, duration: 0.8 }, 0.8);
   };
 
-  if (isHome) { initCanvas(); startHrWire(); }
+  initCanvas();
+  if (isHome) startHrWire();
   else initCase();
   initScroll();
   onScroll();

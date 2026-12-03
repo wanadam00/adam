@@ -109,7 +109,7 @@ body .project-content a:not(.btn) { color: var(--accent); }
 }
 .next-case::before {
   content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 0.5s;
-  background: radial-gradient(600px circle at 80% 50%, rgba(56, 189, 248, 0.14), transparent 60%);
+  background: radial-gradient(600px circle at var(--mx, 80%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 60%);
 }
 .next-case:hover { border-color: rgba(56, 189, 248, 0.35); background: var(--surface-2); }
 .next-case:hover::before { opacity: 1; }
@@ -126,3 +126,7 @@ body .project-content a:not(.btn) { color: var(--accent); }
 @media (pointer: coarse) {
   body .project-hero nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.35rem; }
 }
+
+/* Animated title: split into words (never break mid-word) and characters */
+body .project-hero h1 .word { display: inline-block; white-space: nowrap; }
+body .project-hero h1 .char { display: inline-block; will-change: transform; }
