@@ -6,13 +6,13 @@
     <title>Wan Mohamad Adam | Senior Software Developer</title>
     <meta
       name="description"
-      content="Wan Mohamad Adam — Senior Executive Software Developer in Selangor, Malaysia. Laravel, Vue, React and secure business systems for procurement, HR, e-commerce and data."
+      content="Wan Mohamad Adam — Senior Executive Software Developer in Selangor, Malaysia. Laravel, Vue and React systems for procurement, registration, HR and data."
     />
-    <meta name="theme-color" content="#06080d" />
+    <meta name="theme-color" content="#061224" />
     <meta property="og:title" content="Wan Mohamad Adam | Senior Software Developer" />
     <meta property="og:description" content="Laravel, Vue and React systems built and maintained for real organisations." />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3EWA%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23061224'/%3E%3Cpath d='M8 8h14M8 8v14M56 8H42M56 8v14M8 56h14M8 56V42M56 56H42M56 56V42' stroke='%2367e8f9' stroke-width='3' fill='none'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='20' fill='%2367e8f9'%3EWA%3C/text%3E%3C/svg%3E" />
 
     <script>
       (function () {
@@ -30,51 +30,57 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/mobile-nav.css?v=20261203b" />
-    <link rel="stylesheet" href="css/portfolio.css?v=20261203b" />
+    <link rel="stylesheet" href="css/mobile-nav.css?v=20261208j" />
+    <link rel="stylesheet" href="css/portfolio.css?v=20261208j" />
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="js/mobile-nav.js?v=20261203b" defer></script>
-    <script src="js/portfolio.js?v=20261203b" defer></script>
+    <script src="js/mobile-nav.js?v=20261208j" defer></script>
+    <script src="js/portfolio.js?v=20261208j" defer></script>
+    <script type="module" src="js/scene.js?v=20261208j"></script>
   </head>
 
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- Preloader -->
+    <!-- 3D system core (Three.js, js/scene.js) -->
+    <canvas class="scene3d" aria-hidden="true"></canvas>
+
+    <!-- Preloader: "plotting" the drawing -->
     <div class="preloader" aria-hidden="true">
-      <div class="preloader__inner">
-        <span class="preloader__mono">&lt;WA /&gt;</span>
-        <span class="preloader__count"><span data-preload-count>0</span>%</span>
-      </div>
+      <div class="preloader__frame"><i></i><i></i><i></i><i></i></div>
+      <p class="preloader__label">LOADING PORTFOLIO <span data-preload-count>0</span>%</p>
       <div class="preloader__bar"><span></span></div>
+      <p class="preloader__sub">WAN MOHAMAD ADAM · SOFTWARE DEVELOPER</p>
     </div>
 
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
+    <!-- Drafting ruler: tracks scroll position and current sheet (desktop) -->
+    <div class="ruler" aria-hidden="true">
+      <div class="ruler__ticks"></div>
+      <div class="ruler__marker"><span class="ruler__pct">000</span><span class="ruler__sheet">INTRODUCTION</span></div>
+    </div>
     <div class="cursor" aria-hidden="true">
-      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__frame">&lt;/&gt;</div>
       <span class="cursor__label"></span>
     </div>
     <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="noise" aria-hidden="true"></div>
 
     <!-- Desktop navigation -->
     <header class="topnav" aria-label="Primary">
       <a href="#home" class="brand" aria-label="Wan Adam — home">
         <span class="brand__mark">WA</span>
-        <span class="brand__name">wan<span>.adam</span></span>
+        <span class="brand__name">W.M. ADAM <em>/ Portfolio</em></span>
       </a>
       <nav class="topnav__links">
         <a href="#about" class="nav-link">About</a>
         <a href="#experience" class="nav-link">Experience</a>
-        <a href="#work" class="nav-link">Work</a>
+        <a href="#work" class="nav-link">Projects</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
       <a href="#contact" class="btn btn--small btn--primary magnetic">Hire me <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -91,36 +97,42 @@
 
     <main id="main-content">
       <!-- ============ HERO ============ -->
-      <section id="home" class="hero">
-        <canvas class="hero__canvas" aria-hidden="true"></canvas>
-        <div class="orb orb--a" aria-hidden="true"></div>
-        <div class="orb orb--b" aria-hidden="true"></div>
+      <section id="home" class="hero" data-sheet="INTRODUCTION">
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
         <div class="container hero__inner">
           <div class="hero__copy">
-            <p class="eyebrow hero-in">
-              <span class="pulse-dot"></span> Senior Executive Software Developer · Selangor, Malaysia
+            <p class="meta hero-in">
+              <span class="status"><span class="pulse-dot"></span> OPEN TO NEW ROLES</span>
+              <span>SELANGOR, MALAYSIA</span>
             </p>
             <h1 class="hero__title" aria-label="Wan Mohamad Adam">
               <span class="line"><span class="split">Wan Mohamad</span></span>
-              <span class="line"><span class="whole gradient-text">Adam.</span></span>
+              <span class="line"><span class="split hero__title--accent">Adam</span></span>
             </h1>
+
+            <div class="dim hero-in" aria-hidden="true">
+              <svg class="dim__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+                <path class="dim__line" d="M2 10 H398 M2 3 V17 M398 3 V17 M2 10 L10 6 M2 10 L10 14 M398 10 L390 6 M398 10 L390 14" />
+              </svg>
+            </div>
+            <p class="hero__role-title hero-in">Senior Executive Software Developer</p>
+
             <p class="hero__role hero-in">
               I build
               <span class="rotator" aria-live="polite">
-                <span class="rotator__word is-active">Laravel business platforms</span>
-                <span class="rotator__word">Vue &amp; React interfaces</span>
+                <span class="rotator__word is-active">business web systems</span>
+                <span class="rotator__word">easy-to-use screens</span>
                 <span class="rotator__word">secure, well-documented systems</span>
-                <span class="rotator__word">REST &amp; payment integrations</span>
+                <span class="rotator__word">online payment connections</span>
               </span>
             </p>
             <p class="hero__lead hero-in">
-              Software developer at <strong>Netsmart Sdn. Bhd.</strong> with production experience on
-              procurement, national registration, HR and data systems, from requirements and tender specs to
-              deployment.
+              Software developer at <strong>Netsmart Sdn. Bhd.</strong> I build and look after systems for
+              purchasing, national registration, HR and data, from the first requirements to going live.
             </p>
             <div class="hero__actions hero-in">
-              <a href="#work" class="btn btn--primary magnetic">View selected work <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+              <a href="#work" class="btn btn--primary magnetic">View projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
               <a href="https://www.linkedin.com/in/wan-adam-66a37b170/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
                 <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
               </a>
@@ -130,138 +142,177 @@
             </div>
           </div>
 
-          <div class="hero__visual hero-in">
-            <div class="portrait">
-              <div class="portrait__ring" aria-hidden="true"></div>
-              <img src="img/personal.jpg" alt="Portrait of Wan Mohamad Adam" width="320" height="320" fetchpriority="high" />
-              <span class="chip chip--float chip--a"><i class="fab fa-laravel" aria-hidden="true"></i> Laravel</span>
-              <span class="chip chip--float chip--b"><i class="fab fa-vuejs" aria-hidden="true"></i> Vue</span>
-              <span class="chip chip--float chip--c"><i class="fab fa-react" aria-hidden="true"></i> React</span>
-              <span class="chip chip--float chip--d"><i class="fas fa-shield-halved" aria-hidden="true"></i> ISO 27001</span>
-            </div>
-
-            <div class="terminal" aria-label="Terminal summary">
-              <div class="terminal__bar">
-                <span></span><span></span><span></span>
-                <em>~/wan-adam — zsh</em>
-              </div>
-              <pre class="terminal__body"><code data-terminal></code><span class="caret" aria-hidden="true"></span></pre>
-              <noscript><pre class="terminal__body"><code>$ whoami
-Senior Executive Software Developer</code></pre></noscript>
-            </div>
-          </div>
+          <!-- Callouts annotating the 3D model (desktop) -->
+          <ol class="callouts" aria-label="The parts of a system I build">
+            <li class="callout callout--a hero-in"><b>1</b><span>The engine<small>Server side · Laravel, PHP</small></span></li>
+            <li class="callout callout--b hero-in"><b>2</b><span>What users see<small>Screens · Vue, React</small></span></li>
+            <li class="callout callout--c hero-in"><b>3</b><span>Where data lives<small>Databases · MySQL</small></span></li>
+            <li class="callout callout--d hero-in"><b>4</b><span>Online &amp; secure<small>Hosting · AWS, ISO 27001</small></span></li>
+          </ol>
         </div>
 
+        <table class="titleblock hero-in" aria-label="Profile summary">
+          <tr><th>Name</th><td>WAN MOHAMAD ADAM</td></tr>
+          <tr><th>Role</th><td>SENIOR SOFTWARE DEVELOPER</td></tr>
+          <tr><th>Based in</th><td>SELANGOR, MALAYSIA</td></tr>
+          <tr><th>Experience</th><td>2+ YEARS</td></tr>
+        </table>
+
         <a href="#stats" class="scroll-cue" aria-label="Scroll down">
-          <span class="scroll-cue__mouse"><span></span></span>
-          <span>scroll</span>
+          <span class="scroll-cue__line"></span>
+          <span>SCROLL TO EXPLORE</span>
         </a>
       </section>
 
-      <!-- ============ STATS ============ -->
-      <section id="stats" class="stats" aria-label="Highlights">
-        <div class="container stats__grid">
-          <div class="stat reveal">
-            <span class="stat__num"><span data-count="2">2</span>+</span>
-            <span class="stat__label">years of industry experience</span>
-          </div>
-          <div class="stat reveal">
-            <span class="stat__num"><span data-count="7">7</span></span>
-            <span class="stat__label">projects built or maintained</span>
-          </div>
-          <div class="stat reveal">
-            <span class="stat__num"><span data-count="2">2</span></span>
-            <span class="stat__label">national-scale platforms supported</span>
-          </div>
-          <div class="stat reveal">
-            <span class="stat__num"><span data-count="27001">27001</span></span>
-            <span class="stat__label">ISO/IEC — Management Representative</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ ABOUT ============ -->
-      <section id="about" class="section">
-        <div class="container about">
-          <div class="about__copy">
-            <p class="kicker reveal"><span>01</span> About</p>
-            <h2 class="section-title reveal">Turning business requirements into <em>dependable software.</em></h2>
-            <p class="reveal">
-              I'm a detail-oriented web application developer with hands-on experience in Laravel, Vue.js and
-              MySQL. I've worked on existing production systems and greenfield products alike: diagnosing bugs,
-              shipping features, integrating third-party APIs and payments, and deploying releases.
-            </p>
-            <p class="reveal">
-              Today I'm a Senior Executive Software Developer at Netsmart, where I serve as the Management
-              Representative for ISO/IEC 27001. I coordinate the information security management system and
-              shape system mockups and technical sections for tender submissions.
-            </p>
-            <p class="reveal">
-              I care about maintainable code, secure releases and interfaces that non-technical users can run on their own.
-            </p>
-
-            <div class="edu">
-              <h3 class="edu__title reveal">Education</h3>
-              <article class="edu__item reveal">
-                <span class="edu__year">2021 — 2025</span>
-                <div>
-                  <h4>Bachelor of Computer Science (Web Technology) with Honours</h4>
-                  <p>Universiti Tun Hussein Onn Malaysia · FYP: Training Record Management System</p>
-                </div>
-              </article>
-              <article class="edu__item reveal">
-                <span class="edu__year">2018 — 2021</span>
-                <div>
-                  <h4>Diploma of Electrical Engineering (Computer)</h4>
-                  <p>Politeknik Sultan Mizan Zainal Abidin · FYP: Smart Door Lock with Arduino</p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="about__visual reveal">
-            <div class="editor">
-              <div class="editor__bar">
-                <span></span><span></span><span></span>
-                <em>Developer.php</em>
-              </div>
-<pre class="editor__code"><code><span class="t-k">final class</span> <span class="t-c">Developer</span> <span class="t-k">extends</span> <span class="t-c">Engineer</span>
-{
-    <span class="t-k">public string</span> <span class="t-v">$name</span>  = <span class="t-s">'Wan Mohamad Adam'</span>;
-    <span class="t-k">public string</span> <span class="t-v">$role</span>  = <span class="t-s">'Senior Executive Software Developer'</span>;
-    <span class="t-k">public string</span> <span class="t-v">$based</span> = <span class="t-s">'Selangor, MY'</span>;
-
-    <span class="t-k">public array</span> <span class="t-v">$stack</span> = [
-        <span class="t-s">'backend'</span>  =&gt; [<span class="t-s">'Laravel'</span>, <span class="t-s">'Livewire'</span>, <span class="t-s">'PHP'</span>, <span class="t-s">'MySQL'</span>],
-        <span class="t-s">'frontend'</span> =&gt; [<span class="t-s">'Vue'</span>, <span class="t-s">'Inertia'</span>, <span class="t-s">'React'</span>, <span class="t-s">'Next.js'</span>],
-        <span class="t-s">'delivery'</span> =&gt; [<span class="t-s">'Git'</span>, <span class="t-s">'AWS'</span>, <span class="t-s">'Agile'</span>],
-    ];
-
-    <span class="t-k">public function</span> <span class="t-f">ship</span>(<span class="t-c">Requirement</span> <span class="t-v">$req</span>): <span class="t-c">Release</span>
-    {
-        <span class="t-k">return</span> <span class="t-v">$this</span>-&gt;<span class="t-f">design</span>(<span class="t-v">$req</span>)
-            -&gt;<span class="t-f">build</span>()
-            -&gt;<span class="t-f">secure</span>(<span class="t-c">ISO</span>::<span class="t-v">IEC_27001</span>)
-            -&gt;<span class="t-f">deploy</span>();
-    }
-}</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ EXPERIENCE ============ -->
-      <section id="experience" class="section section--alt">
+      <!-- ============ AT A GLANCE ============ -->
+      <section id="stats" class="specs" aria-label="Specifications" data-sheet="AT A GLANCE">
         <div class="container">
-          <p class="kicker reveal"><span>02</span> Experience</p>
-          <h2 class="section-title reveal">Where I've <em>shipped.</em></h2>
+          <p class="sheet-label reveal"><span>AT A GLANCE</span></p>
+          <dl class="spec-table">
+            <div class="spec reveal"><dt>Industry experience</dt><dd><span data-count="2">2</span>+ <small>years</small></dd></div>
+            <div class="spec reveal"><dt>Projects built or maintained</dt><dd><span data-count="7">7</span></dd></div>
+            <div class="spec reveal"><dt>Nationwide systems supported</dt><dd><span data-count="2">2</span></dd></div>
+            <div class="spec reveal"><dt>Companies worked with</dt><dd><span data-count="3">3</span></dd></div>
+          </dl>
+        </div>
+      </section>
 
+      <!-- ============ 01 · ABOUT ME ============ -->
+      <section id="about" class="section" data-sheet="01 · ABOUT ME">
+        <div class="container">
+          <header class="sheet-head reveal">
+            <span class="sheet-head__no">01</span>
+            <div>
+              <p class="sheet-head__kicker">01 — ABOUT ME</p>
+              <h2 class="section-title">Turning business needs into <em>software people rely on.</em></h2>
+            </div>
+          </header>
+
+          <div class="about">
+            <div class="about__copy">
+              <p class="reveal">
+                I'm a detail-oriented web application developer with hands-on experience in Laravel, Vue.js and
+                MySQL. I've worked on systems already in daily use as well as brand-new products: finding and fixing
+                problems, adding new features, connecting systems to outside services and online payments, and
+                putting updates live.
+              </p>
+              <p class="reveal">
+                Today I'm a Senior Executive Software Developer at Netsmart, where I serve as the Management
+                Representative for ISO/IEC 27001, an international standard for keeping information secure. I also
+                design screen mockups and write the technical parts of tenders (bids to build new systems).
+              </p>
+              <p class="reveal">
+                I care about software that is easy to maintain, safe to update, and simple enough for non-technical staff to use on their own.
+              </p>
+
+              <div class="edu">
+                <h3 class="edu__title reveal">Education</h3>
+                <article class="edu__item reveal">
+                  <span class="edu__year">2021 — 2025</span>
+                  <div>
+                    <h4>Bachelor of Computer Science (Web Technology) with Honours</h4>
+                    <p>Universiti Tun Hussein Onn Malaysia · FYP: Training Record Management System</p>
+                  </div>
+                </article>
+                <article class="edu__item reveal">
+                  <span class="edu__year">2018 — 2021</span>
+                  <div>
+                    <h4>Diploma of Electrical Engineering (Computer)</h4>
+                    <p>Politeknik Sultan Mizan Zainal Abidin · FYP: Smart Door Lock with Arduino</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <aside class="idcard reveal tilt" aria-label="Profile card" data-cursor-label="Flip card">
+              <div class="idcard__inner">
+                <!-- Front -->
+                <div class="idcard__face idcard__face--front">
+                  <div class="idcard__head"><span>PROFILE CARD</span><span>2026</span></div>
+                  <div class="idcard__body">
+                    <div class="idcard__photo">
+                      <img src="img/personal.jpg" alt="Portrait of Wan Mohamad Adam" width="320" height="320" loading="lazy" decoding="async" />
+                      <span class="idcard__scan" aria-hidden="true"></span>
+                    </div>
+                    <dl class="idcard__fields">
+                      <div><dt>Name</dt><dd>Wan Mohamad Adam</dd></div>
+                      <div><dt>Role</dt><dd>Senior Executive Software Developer</dd></div>
+                      <div><dt>Company</dt><dd>Netsmart Sdn. Bhd.</dd></div>
+                      <div><dt>Based in</dt><dd>Selangor, Malaysia</dd></div>
+                      <div><dt>Also</dt><dd>Information-security lead (ISO/IEC 27001)</dd></div>
+                    </dl>
+                  </div>
+                  <div class="idcard__foot">
+                    <span class="idcard__barcode" aria-hidden="true"></span>
+                    <button type="button" class="idcard__flip" aria-label="Flip card to see quick facts">
+                      <i class="fas fa-rotate" aria-hidden="true"></i> Tap to flip
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Back -->
+                <div class="idcard__face idcard__face--back" inert>
+                  <div class="idcard__head"><span>QUICK FACTS</span><span>WAN ADAM</span></div>
+                  <div class="idcard__back">
+                    <div class="idcard__block">
+                      <h4>What I do best</h4>
+                      <ul>
+                        <li>Build and look after business web systems</li>
+                        <li>Turn requirements into clear, easy screens</li>
+                        <li>Keep systems secure and well documented</li>
+                      </ul>
+                    </div>
+                    <div class="idcard__block idcard__block--row">
+                      <div>
+                        <h4>Strengths</h4>
+                        <p>Problem solving · Teamwork · Communication · Time management</p>
+                      </div>
+                      <div>
+                        <h4>Languages</h4>
+                        <p>English (fluent) · Malay (native)</p>
+                      </div>
+                    </div>
+                    <div class="idcard__block">
+                      <h4>Education</h4>
+                      <p>BSc Computer Science (Web Technology), UTHM · 2025</p>
+                    </div>
+                    <div class="idcard__actions">
+                      <a href="mailto:wanadam16@gmail.com" class="idcard__link"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+                      <a href="https://www.linkedin.com/in/wan-adam-66a37b170/" target="_blank" rel="noopener noreferrer" class="idcard__link"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+                    </div>
+                  </div>
+                  <div class="idcard__foot">
+                    <span>LARAVEL · VUE · MYSQL · AWS</span>
+                    <button type="button" class="idcard__flip" aria-label="Flip card back to the front">
+                      <i class="fas fa-rotate" aria-hidden="true"></i> Flip back
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · EXPERIENCE ============ -->
+      <section id="experience" class="section" data-sheet="02 · EXPERIENCE">
+        <div class="container">
+          <header class="sheet-head reveal">
+            <span class="sheet-head__no">02</span>
+            <div>
+              <p class="sheet-head__kicker">02 — EXPERIENCE</p>
+              <h2 class="section-title">Where I've <em>worked.</em></h2>
+            </div>
+          </header>
+
+          <div class="revtable-head reveal" aria-hidden="true"><span>WHEN</span><span>DATES</span><span>ROLE &amp; WHAT I DID</span></div>
           <div class="timeline">
             <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
 
             <article class="tl-item reveal">
               <span class="tl-item__dot" aria-hidden="true"></span>
               <div class="tl-item__meta">
+                <span class="tl-item__rev">NOW</span>
                 <span class="tl-item__date">Mar 2026 — Present</span>
                 <span class="badge badge--live"><span class="pulse-dot"></span> Current</span>
               </div>
@@ -269,26 +320,27 @@ Senior Executive Software Developer</code></pre></noscript>
                 <h3>Senior Executive Software Developer</h3>
                 <p class="tl-item__org">Netsmart Sdn. Bhd.</p>
                 <ul>
-                  <li>Management Representative (MR) for <strong>ISO/IEC 27001</strong>: coordinating preparation and maintaining ISMS documentation.</li>
-                  <li>Create system mockups for tender submissions and client proposals, translating requirements into screens and user flows.</li>
-                  <li>Write technical sections of tenders, mapping each specification to how the proposed system meets it.</li>
+                  <li>Company representative for <strong>ISO/IEC 27001</strong>, an international information-security standard: I coordinate the preparation work and keep the security documentation up to date.</li>
+                  <li>Design screen mockups for tenders (bids for new projects) and client proposals, turning requirements into screens and step-by-step user journeys.</li>
+                  <li>Write the technical parts of tender documents, explaining how the proposed system meets each requirement.</li>
                 </ul>
-                <div class="tags"><span>ISO/IEC 27001</span><span>ISMS</span><span>Solution design</span><span>Tendering</span></div>
+                <div class="tags"><span>ISO/IEC 27001</span><span>Information security</span><span>System design</span><span>Tenders</span></div>
               </div>
             </article>
 
             <article class="tl-item reveal">
               <span class="tl-item__dot" aria-hidden="true"></span>
               <div class="tl-item__meta">
+                <span class="tl-item__rev">2025</span>
                 <span class="tl-item__date">Mar 2025 — Jul 2025</span>
               </div>
               <div class="tl-item__card">
                 <h3>PHP Programmer</h3>
                 <p class="tl-item__org">Invenico Asia Sdn. Bhd.</p>
                 <ul>
-                  <li>Enhanced and maintained the <strong>MPRC procurement system</strong> for Malaysia Petroleum Resources Corporation.</li>
-                  <li>Maintained <strong>Sistem Maklumat Bersepadu Pengakap</strong>, the national scouting information system.</li>
-                  <li>Debugging, feature improvements and deployment updates for reliability in production.</li>
+                  <li>Improved and maintained the <strong>MPRC procurement (purchasing) system</strong> for Malaysia Petroleum Resources Corporation.</li>
+                  <li>Maintained <strong>Sistem Maklumat Bersepadu Pengakap</strong>, the national membership system of the Scouts Association of Malaysia.</li>
+                  <li>Fixed bugs, added improvements and released updates to keep both systems reliable in daily use.</li>
                 </ul>
                 <div class="tags"><span>Laravel</span><span>MySQL</span><span>SenangPay</span><span>AWS</span></div>
               </div>
@@ -297,189 +349,204 @@ Senior Executive Software Developer</code></pre></noscript>
             <article class="tl-item reveal">
               <span class="tl-item__dot" aria-hidden="true"></span>
               <div class="tl-item__meta">
+                <span class="tl-item__rev">2024</span>
                 <span class="tl-item__date">Aug 2024 — Feb 2025</span>
               </div>
               <div class="tl-item__card">
                 <h3>System Analyst Intern</h3>
                 <p class="tl-item__org">MZR Global Sdn. Bhd.</p>
                 <ul>
-                  <li>Developed and enhanced <strong>Opih</strong>, a Livewire-based HRMS and job portal: postings, candidate management and interview scheduling.</li>
-                  <li>Built on Laravel Livewire with a MySQL database.</li>
+                  <li>Built and improved <strong>Opih</strong>, an HR and job-portal system: job postings, managing candidates and scheduling interviews.</li>
+                  <li>Built with Laravel Livewire and a MySQL database.</li>
                 </ul>
-                <div class="tags"><span>Laravel Livewire</span><span>MySQL</span><span>HRMS</span></div>
+                <div class="tags"><span>Laravel Livewire</span><span>MySQL</span><span>HR system</span></div>
               </div>
             </article>
 
             <article class="tl-item reveal">
               <span class="tl-item__dot" aria-hidden="true"></span>
               <div class="tl-item__meta">
-                <span class="tl-item__date">Freelance</span>
+                <span class="tl-item__rev">FREELANCE</span>
+                <span class="tl-item__date">Client project</span>
               </div>
               <div class="tl-item__card">
                 <h3>Full-Stack Developer</h3>
                 <p class="tl-item__org">GCSG Grosvenor · IMF Data Integration</p>
                 <ul>
-                  <li>Integrated <strong>IMF commodity data APIs</strong> into GCSG Grosvenor's website with React.</li>
-                  <li>Automated retrieval of the Coal, Natural Gas and Crude Oil indices, shown as combined and per-commodity charts.</li>
-                  <li>Handled data synchronisation, error handling and performance tuning.</li>
+                  <li>Connected GCSG Grosvenor's website to live <strong>IMF (International Monetary Fund) commodity data</strong>, built with React.</li>
+                  <li>The site now pulls coal, natural gas and crude oil price indices automatically and shows them as easy-to-read charts.</li>
+                  <li>Made sure the data stays up to date, problems are handled gracefully and pages load quickly.</li>
                 </ul>
-                <div class="tags"><span>React</span><span>REST API</span><span>Data viz</span></div>
+                <div class="tags"><span>React</span><span>Live data</span><span>Charts</span></div>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ STACK MARQUEE ============ -->
-      <section class="stack" aria-label="Technology stack">
-        <div class="marquee" data-direction="left">
-          <div class="marquee__track">
-            <span><i class="fab fa-laravel"></i> Laravel</span>
-            <span><i class="fab fa-php"></i> PHP</span>
-            <span><i class="fab fa-vuejs"></i> Vue.js</span>
-            <span><i class="fab fa-react"></i> React</span>
-            <span><i class="fas fa-n"></i> Next.js</span>
-            <span><i class="fab fa-js"></i> JavaScript</span>
-            <span><i class="fas fa-code"></i> TypeScript</span>
-            <span><i class="fas fa-bolt"></i> Livewire</span>
-            <span><i class="fas fa-link"></i> Inertia</span>
-            <span><i class="fas fa-wind"></i> Tailwind CSS</span>
-          </div>
-        </div>
-        <div class="marquee marquee--outline" data-direction="right">
-          <div class="marquee__track">
-            <span><i class="fas fa-database"></i> MySQL</span>
-            <span><i class="fab fa-aws"></i> AWS</span>
-            <span><i class="fab fa-git-alt"></i> Git</span>
-            <span><i class="fab fa-gitlab"></i> GitLab</span>
-            <span><i class="fab fa-node-js"></i> Node.js</span>
-            <span><i class="fab fa-stripe-s"></i> Stripe</span>
-            <span><i class="fas fa-plug"></i> REST APIs</span>
-            <span><i class="fas fa-mobile-screen"></i> NativePHP</span>
-            <span><i class="fas fa-shield-halved"></i> ISO 27001</span>
-            <span><i class="fas fa-bolt-lightning"></i> Vite</span>
+      <!-- ============ 03 · SKILLS & TOOLS ============ -->
+      <section id="stack" class="section section--tight" data-sheet="03 · SKILLS &amp; TOOLS">
+        <div class="container">
+          <header class="sheet-head reveal">
+            <span class="sheet-head__no">03</span>
+            <div>
+              <p class="sheet-head__kicker">03 — SKILLS &amp; TOOLS</p>
+              <h2 class="section-title">The tools <em>I build with.</em></h2>
+            </div>
+          </header>
+          <div class="bom" role="table" aria-label="Technology stack">
+            <div class="bom__row bom__row--head" role="row"><span role="columnheader">AREA</span><span role="columnheader">TOOL</span><span role="columnheader">WHAT IT'S FOR</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Server side</span><span role="cell"><i class="fab fa-laravel"></i> Laravel</span><span role="cell">Builds the core of web applications</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Server side</span><span role="cell"><i class="fab fa-php"></i> PHP</span><span role="cell">The programming language behind it</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Server side</span><span role="cell"><i class="fas fa-bolt"></i> Livewire</span><span role="cell">Interactive pages, built quickly</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Data</span><span role="cell"><i class="fas fa-database"></i> MySQL</span><span role="cell">Stores and organises information</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Screens</span><span role="cell"><i class="fab fa-vuejs"></i> Vue.js + Inertia</span><span role="cell">Smooth, app-like web pages</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Screens</span><span role="cell"><i class="fab fa-react"></i> React · Next.js</span><span role="cell">Interactive websites and dashboards</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Screens</span><span role="cell"><i class="fas fa-code"></i> TypeScript · JavaScript</span><span role="cell">What happens when you click and type</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Design</span><span role="cell"><i class="fas fa-wind"></i> Tailwind CSS</span><span role="cell">Consistent look on every screen size</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Connections</span><span role="cell"><i class="fas fa-plug"></i> APIs · Stripe · SenangPay</span><span role="cell">Links to other services and online payments</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Hosting</span><span role="cell"><i class="fab fa-aws"></i> AWS</span><span role="cell">Runs the systems online</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Teamwork</span><span role="cell"><i class="fab fa-git-alt"></i> Git · GitHub · GitLab</span><span role="cell">Tracks every change to the code</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Security</span><span role="cell"><i class="fas fa-shield-halved"></i> ISO/IEC 27001</span><span role="cell">Keeping company information safe</span></div>
+            <div class="bom__row reveal" role="row"><span role="cell">Apps</span><span role="cell"><i class="fas fa-mobile-screen"></i> NativePHP</span><span role="cell">Desktop and mobile apps</span></div>
           </div>
         </div>
       </section>
 
-      <!-- ============ WORK ============ -->
-      <section id="work" class="section">
+      <!-- ============ 04 · PROJECTS ============ -->
+      <section id="work" class="section" data-sheet="04 · PROJECTS">
         <div class="container">
-          <p class="kicker reveal"><span>03</span> Selected work</p>
-          <h2 class="section-title reveal">Systems real organisations <em>run on.</em></h2>
+          <header class="sheet-head reveal">
+            <span class="sheet-head__no">04</span>
+            <div>
+              <p class="sheet-head__kicker">04 — PROJECTS</p>
+              <h2 class="section-title">Systems real organisations <em>run on.</em></h2>
+            </div>
+          </header>
 
           <div class="features">
             <article class="feature">
-              <a href="mprc.html" class="feature__media tilt" data-cursor="view" data-cursor-label="open_case()" aria-label="MPRC procurement platform case study">
+              <a href="mprc.html" class="feature__media tilt" aria-label="MPRC procurement platform case study" data-cursor="view" data-cursor-label="View project">
+                <span class="fig-label">PROJECT 01 — PURCHASING SYSTEM</span>
                 <div class="browser">
                   <div class="browser__bar"><span></span><span></span><span></span><em>Procurement System · MPRC</em></div>
                   <div class="browser__screen"><img src="img/mprc-new.png" alt="MPRC procurement system login screen" loading="lazy" decoding="async" /></div>
                 </div>
+                <span class="fig-dim fig-dim--x" aria-hidden="true"><span>LIVE · IN DAILY USE</span></span>
               </a>
               <div class="feature__body reveal">
                 <span class="feature__index">01</span>
-                <p class="feature__tag">Invenico Asia · Production maintenance</p>
+                <p class="feature__tag">Invenico Asia · Looking after a live system</p>
                 <h3>Malaysia Petroleum Resources Corporation: Procurement Platform</h3>
-                <p>Maintained and optimised the procurement system behind vendor, contract and approval workflows for a national petroleum agency.</p>
+                <p>Kept a national petroleum agency's procurement (purchasing) system running smoothly, covering suppliers, contracts and approvals.</p>
                 <ul class="checks">
-                  <li>Resolved backend defects and improved performance for smoother procurement operations</li>
-                  <li>Shipped feature improvements and deployment updates on a live system</li>
+                  <li>Fixed problems behind the scenes and made the system faster for everyday purchasing work</li>
+                  <li>Delivered improvements and updates to a system people use every day</li>
                 </ul>
                 <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>AWS</span></div>
-                <a href="mprc.html" class="link-arrow">Read case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <a href="mprc.html" class="link-arrow">See project details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </article>
 
             <article class="feature feature--flip">
-              <a href="smbp.html" class="feature__media tilt" data-cursor="view" data-cursor-label="open_case()" aria-label="Sistem Maklumat Bersepadu Pengakap case study">
+              <a href="smbp.html" class="feature__media tilt" aria-label="Sistem Maklumat Bersepadu Pengakap case study" data-cursor="view" data-cursor-label="View project">
+                <span class="fig-label">PROJECT 02 — NATIONAL MEMBERSHIP SYSTEM</span>
                 <div class="browser">
                   <div class="browser__bar"><span></span><span></span><span></span><em>Sistem Maklumat Bersepadu Pengakap</em></div>
                   <div class="browser__screen"><img src="img/smbp.png" alt="Scouts Association of Malaysia system login screen" loading="lazy" decoding="async" /></div>
                 </div>
+                <span class="fig-dim fig-dim--x" aria-hidden="true"><span>LIVE · IN DAILY USE</span></span>
               </a>
               <div class="feature__body reveal">
                 <span class="feature__index">02</span>
-                <p class="feature__tag">Invenico Asia · National registration</p>
+                <p class="feature__tag">Invenico Asia · Nationwide membership</p>
                 <h3>Persekutuan Pengakap Malaysia: Integrated Information System</h3>
-                <p>Enhanced and maintained the national scouting information system that handles member registration and payments across Malaysia.</p>
+                <p>Improved and maintained the Scouts Association of Malaysia's system for member registration and payments across the country.</p>
                 <ul class="checks">
-                  <li>Fixed bugs and improved performance and data handling for stability</li>
-                  <li>Worked on SenangPay payment flows and AWS deployment</li>
+                  <li>Fixed bugs and made it faster and more stable</li>
+                  <li>Worked on online payments (SenangPay) and cloud hosting (AWS)</li>
                 </ul>
                 <div class="tags"><span>Laravel</span><span>MySQL</span><span>SenangPay</span><span>AWS</span></div>
-                <a href="smbp.html" class="link-arrow">Read case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <a href="smbp.html" class="link-arrow">See project details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </article>
 
             <article class="feature">
-              <a href="imf-integration.html" class="feature__media tilt" data-cursor="view" data-cursor-label="open_case()" aria-label="IMF data integration case study">
+              <a href="imf-integration.html" class="feature__media tilt" aria-label="IMF data integration case study" data-cursor="view" data-cursor-label="View project">
+                <span class="fig-label">PROJECT 03 — LIVE DATA &amp; CHARTS</span>
                 <div class="browser">
                   <div class="browser__bar"><span></span><span></span><span></span><em>GCSG Grosvenor · Indices</em></div>
                   <div class="browser__screen"><img src="img/imf-data.png" alt="Commodity index charts for crude oil, natural gas and coal" loading="lazy" decoding="async" /></div>
                 </div>
+                <span class="fig-dim fig-dim--x" aria-hidden="true"><span>LIVE WEBSITE</span></span>
               </a>
               <div class="feature__body reveal">
                 <span class="feature__index">03</span>
-                <p class="feature__tag">Freelance · API integration · Data viz</p>
+                <p class="feature__tag">Freelance · Live data &amp; charts</p>
                 <h3>IMF Commodity Data Integration</h3>
-                <p>Integrated IMF data APIs into a client website, automatically retrieving the Coal, Natural Gas and Crude Oil indices.</p>
+                <p>Connected a client's website to IMF data, so coal, natural gas and crude oil price indices update automatically.</p>
                 <ul class="checks">
-                  <li>Combined and per-commodity charts with selectable frequency and timeframe</li>
-                  <li>Data synchronisation, error handling and performance tuning</li>
+                  <li>Combined and individual charts, with a choice of time period</li>
+                  <li>Keeps data up to date, handles errors and loads quickly</li>
                 </ul>
-                <div class="tags"><span>React</span><span>REST API</span><span>Charts</span></div>
-                <a href="imf-integration.html" class="link-arrow">Read case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <div class="tags"><span>React</span><span>Live data</span><span>Charts</span></div>
+                <a href="imf-integration.html" class="link-arrow">See project details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </article>
           </div>
 
           <h3 class="subhead reveal">More projects</h3>
           <div class="minis">
-            <a href="syaliarisa.html" class="mini reveal" data-cursor="view" data-cursor-label="open()">
+            <a href="syaliarisa.html" class="mini reveal" data-cursor="view" data-cursor-label="View project">
+              
               <div class="mini__img"><img src="img/syaliarisa-new.png" alt="Syaliarisa company website" loading="lazy" decoding="async" /></div>
               <div class="mini__body">
-                <p class="mini__tag">Freelance · CMS</p>
+                <p class="mini__tag">Freelance · Website + admin panel</p>
                 <h4>Syaliarisa Sdn Bhd</h4>
-                <p>Company website with an admin CMS for pages, images and media, run by non-technical staff.</p>
+                <p>Company website with an easy admin panel, so staff can update pages, images and media themselves.</p>
                 <div class="tags"><span>Inertia</span><span>Vue</span></div>
               </div>
               <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
             </a>
-            <a href="ecommerce.html" class="mini reveal" data-cursor="view" data-cursor-label="open()">
+            <a href="ecommerce.html" class="mini reveal" data-cursor="view" data-cursor-label="View project">
+              
               <div class="mini__img"><img src="img/sportshop.png" alt="Sport Shop e-commerce application" loading="lazy" decoding="async" /></div>
               <div class="mini__body">
-                <p class="mini__tag">E-commerce</p>
+                <p class="mini__tag">Online shop</p>
                 <h4>Sport Shop</h4>
-                <p>Product management, stock control, checkout and secure Stripe payments.</p>
+                <p>Product listings, stock control, checkout and secure card payments with Stripe.</p>
                 <div class="tags"><span>Inertia</span><span>Stripe</span></div>
               </div>
               <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
             </a>
-            <a href="opih.html" class="mini reveal" data-cursor="view" data-cursor-label="open()">
+            <a href="opih.html" class="mini reveal" data-cursor="view" data-cursor-label="View project">
+              
               <div class="mini__img"><img src="img/opih2.png" alt="Opih HR management system" loading="lazy" decoding="async" /></div>
               <div class="mini__body">
-                <p class="mini__tag">MZR Global · HRMS</p>
+                <p class="mini__tag">MZR Global · HR system</p>
                 <h4>Opih</h4>
                 <p>Job postings, candidate review, interview scheduling, staff records and payroll.</p>
                 <div class="tags"><span>Livewire</span><span>MySQL</span></div>
               </div>
               <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
             </a>
-            <a href="training.html" class="mini reveal" data-cursor="view" data-cursor-label="open()">
+            <a href="training.html" class="mini reveal" data-cursor="view" data-cursor-label="View project">
+              
               <div class="mini__img"><img src="img/trms.png" alt="Training Management System" loading="lazy" decoding="async" /></div>
               <div class="mini__body">
                 <p class="mini__tag">Final-year project</p>
                 <h4>Training Management System</h4>
-                <p>Training programmes, employee development records and role-based permissions.</p>
-                <div class="tags"><span>Laravel</span><span>RBAC</span></div>
+                <p>Manages training programmes and staff development records, with different access for each user role.</p>
+                <div class="tags"><span>Laravel</span><span>User roles</span></div>
               </div>
               <i class="fas fa-arrow-up-right-from-square mini__go" aria-hidden="true"></i>
             </a>
           </div>
 
-          <h3 class="subhead subhead--spaced reveal">Solution design &amp; proposals</h3>
+          <h3 class="subhead subhead--spaced reveal">Tender &amp; proposal work</h3>
           <article class="proposal reveal">
-            <div class="proposal__media" data-cursor="view" data-cursor-label="mockup()">
+            <span class="stamp" aria-hidden="true">TENDER<br />PROPOSAL</span>
+            <div class="proposal__media" data-cursor="view" data-cursor-label="Prototype">
               <!-- Code-built wireframe. Only swap in real screens once Netsmart approves (tender material is confidential). -->
               <div class="browser">
                 <div class="browser__bar"><span></span><span></span><span></span><em>Integrated Training System · Prototype</em></div>
@@ -507,9 +574,9 @@ Senior Executive Software Developer</code></pre></noscript>
                 <span class="badge badge--proposal"><i class="fas fa-file-signature" aria-hidden="true"></i> Tender proposal</span>
                 <span class="proposal__org">Netsmart · 2026</span>
               </div>
-              <h3>Integrated Training System: clickable prototype</h3>
-              <p class="proposal__client">Tender proposal for a national workforce-development agency</p>
-              <p>Built a working, responsive prototype of a national training-funding platform for a tender submission, turning the RFP's requirements into real screens and user journeys.</p>
+              <h3>Training-funding platform: working prototype</h3>
+              <p class="proposal__client">Prepared for a tender (a bid to build a system) for a national workforce-development agency</p>
+              <p>Built a clickable demo of a national training-funding platform for the bid, turning the client's requirements into real screens people could try.</p>
               <ul class="modules">
                 <li><i class="fas fa-graduation-cap" aria-hidden="true"></i> Course registration</li>
                 <li><i class="fas fa-file-signature" aria-hidden="true"></i> Grant application</li>
@@ -517,27 +584,32 @@ Senior Executive Software Developer</code></pre></noscript>
                 <li><i class="fas fa-chart-line" aria-hidden="true"></i> Analytics dashboard</li>
               </ul>
               <ul class="checks">
-                <li>Single-page app in plain JavaScript: hash routing, form validation and a live levy-balance calculator across a 6-step grant form</li>
-                <li>Course listing with search, filters, sorting, bulk approval and CSV export, plus an officer approve / query / reject workflow</li>
-                <li>Hand-built SVG charts with tooltips; responsive from desktop to mobile</li>
-                <li>Contributed technical proposal sections mapping RFP requirements to the solution</li>
+                <li>A full clickable app in plain JavaScript, including a 6-step grant application form that checks entries and recalculates the remaining balance as you type</li>
+                <li>A course list you can search, filter, sort, approve in bulk and export to a spreadsheet, plus an approve / query / reject step for officers</li>
+                <li>Custom-drawn charts that show details on hover, working on computers and phones</li>
+                <li>Helped write the technical proposal explaining how the solution meets each requirement</li>
               </ul>
-              <div class="tags"><span>JavaScript</span><span>SPA</span><span>SVG charts</span><span>UX design</span></div>
+              <div class="tags"><span>JavaScript</span><span>Prototype</span><span>Charts</span><span>UX design</span></div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- ============ CONTACT ============ -->
-      <section id="contact" class="section section--alt contact">
+      <!-- ============ 05 · CONTACT ============ -->
+      <section id="contact" class="section contact" data-sheet="05 · CONTACT">
         <div class="container">
-          <p class="kicker reveal"><span>04</span> Contact</p>
-          <h2 class="contact__title reveal">Let's build something <em>reliable.</em></h2>
+          <header class="sheet-head reveal">
+            <span class="sheet-head__no">05</span>
+            <div>
+              <p class="sheet-head__kicker">05 — CONTACT</p>
+              <h2 class="contact__title">Let's build something <em>reliable.</em></h2>
+            </div>
+          </header>
           <p class="contact__lead reveal">Open to software engineering roles and selected freelance work.</p>
 
           <div class="contact__grid">
             <div class="contact__links">
-              <button type="button" class="contact-card reveal" data-cursor-label="copy()" data-copy="wanadam16@gmail.com">
+              <button type="button" class="contact-card reveal" data-cursor-label="Copy email" data-copy="wanadam16@gmail.com">
                 <i class="fas fa-envelope" aria-hidden="true"></i>
                 <span><small>Email · click to copy</small><strong>wanadam16@gmail.com</strong></span>
                 <span class="contact-card__state" aria-live="polite"></span>
@@ -555,6 +627,7 @@ Senior Executive Software Developer</code></pre></noscript>
             </div>
 
             <form class="form reveal" action="https://formsubmit.co/wanadam16@gmail.com" method="POST">
+              <div class="form__head"><span>SEND A MESSAGE</span><span>TO: WAN ADAM</span></div>
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_subject" value="New Contact Form Submission" />
               <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -585,8 +658,11 @@ Senior Executive Software Developer</code></pre></noscript>
 
     <footer class="footer">
       <div class="container footer__inner">
-        <a href="#home" class="brand"><span class="brand__mark">WA</span><span class="brand__name">wan<span>.adam</span></span></a>
-        <p>&copy; 2026 Wan Mohamad Adam. Hand-built with HTML, CSS &amp; GSAP.</p>
+        <table class="titleblock titleblock--footer" aria-label="Profile summary">
+          <tr><th>Name</th><td>WAN MOHAMAD ADAM</td><th>Role</th><td>SENIOR SOFTWARE DEVELOPER</td></tr>
+          <tr><th>Based in</th><td>SELANGOR, MALAYSIA</td><th>Status</th><td>OPEN TO NEW ROLES</td></tr>
+        </table>
+        <p>&copy; 2026 Wan Mohamad Adam. Hand-built with HTML, CSS, GSAP &amp; Three.js.</p>
         <a href="#home" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </footer>

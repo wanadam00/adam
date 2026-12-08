@@ -62,8 +62,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="css/project-pages.css" />
-    <link rel="stylesheet" href="css/mobile-nav.css?v=20261203b" />
-    <script src="js/mobile-nav.js?v=20261203b" defer></script>
+    <link rel="stylesheet" href="css/mobile-nav.css?v=20261208j" />
+    <script src="js/mobile-nav.js?v=20261208j" defer></script>
     <style>
       .nav-link.active {
         color: #ffffff;
@@ -86,36 +86,37 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2338bdf8'%3EWA%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/portfolio.css?v=20261203b" />
-    <link rel="stylesheet" href="css/case.css?v=20261203b" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/portfolio.css?v=20261208j" />
+    <link rel="stylesheet" href="css/case.css?v=20261208j" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="js/portfolio.js?v=20261203b" defer></script>
+    <script src="js/portfolio.js?v=20261208j" defer></script>
+    <script type="module" src="js/scene.js?v=20261208j"></script>
   </head>
 
   <body class="font-sans bg-dark text-light dark">
 
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
+    <canvas class="scene3d" aria-hidden="true"></canvas>
+    <div class="ruler" aria-hidden="true"><div class="ruler__ticks"></div><div class="ruler__marker"><span class="ruler__pct">000</span><span class="ruler__sheet">PROJECT</span></div></div>
     <div class="cursor" aria-hidden="true">
-      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__frame">&lt;/&gt;</div>
       <span class="cursor__label"></span>
     </div>
     <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="noise" aria-hidden="true"></div>
 
     <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="topnav" aria-label="Primary">
       <a href="index.html#home" class="brand" aria-label="Wan Adam — home">
         <span class="brand__mark">WA</span>
-        <span class="brand__name">wan<span>.adam</span></span>
+        <span class="brand__name">W.M. ADAM <em>/ Portfolio</em></span>
       </a>
       <nav class="topnav__links">
         <a href="index.html#about" class="nav-link">About</a>
         <a href="index.html#experience" class="nav-link">Experience</a>
-        <a href="index.html#work" class="nav-link active" aria-current="page">Work</a>
+        <a href="index.html#work" class="nav-link active" aria-current="page">Projects</a>
         <a href="index.html#contact" class="nav-link">Contact</a>
       </nav>
       <a href="index.html#contact" class="btn btn--small btn--primary magnetic">Hire me <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -131,7 +132,7 @@
     </nav>
 
     <!-- Project Header -->
-    <header id="main-content" class="project-hero relative overflow-hidden pt-28 pb-24 text-light border-t border-light/10">
+    <header id="main-content" data-sheet="PROJECT OVERVIEW" class="project-hero relative overflow-hidden pt-28 pb-24 text-light border-t border-light/10">
       <div class="container mx-auto px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center">
           <nav aria-label="Breadcrumb" class="mb-6 flex items-center justify-center gap-2 text-sm text-light/60">
@@ -201,7 +202,7 @@
     </section>
 
     <!-- Project Details -->
-    <section class="py-16 bg-dark">
+    <section data-sheet="PROJECT DETAILS" class="py-16 bg-dark">
       <div class="container mx-auto px-6">
         <div class="max-w-4xl mx-auto">
           <div
@@ -409,10 +410,10 @@
       </div>
     </section>
 
-    <section class="next-case-wrap" aria-label="Next case study">
+    <section class="next-case-wrap" data-sheet="NEXT PROJECT" aria-label="Next case study">
       <div class="container">
-        <a href="mprc.html" class="next-case" data-cursor="view" data-cursor-label="next()">
-          <span><small>Next case study</small><strong>MPRC Procurement Platform</strong></span>
+        <a href="mprc.html" class="next-case" data-cursor="view" data-cursor-label="Next project">
+          <span><small>Next project</small><strong>MPRC Procurement Platform</strong></span>
           <span class="next-case__arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
         </a>
       </div>
@@ -420,7 +421,7 @@
 
     <footer class="footer">
       <div class="container footer__inner">
-        <a href="index.html#home" class="brand"><span class="brand__mark">WA</span><span class="brand__name">wan<span>.adam</span></span></a>
+        <a href="index.html#home" class="brand"><span class="brand__mark">WA</span><span class="brand__name">W.M. ADAM <em>/ Portfolio</em></span></a>
         <p>&copy; 2026 Wan Mohamad Adam. Hand-built with HTML, CSS &amp; GSAP.</p>
         <a href="#main-content" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>

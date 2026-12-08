@@ -1,98 +1,97 @@
 /* ==========================================================================
-   Case-study pages — re-skins the Tailwind content to match portfolio.css.
-   Selectors use 2+ classes so they beat Tailwind CDN utilities, which are
-   injected after this file.
+   Case-study pages — re-skins the Tailwind content to the "System Blueprint"
+   design in portfolio.css. Selectors use 2+ classes so they beat Tailwind CDN
+   utilities, which are injected after this file.
    ========================================================================== */
 
-body.bg-dark { background: var(--bg); color: var(--text); font-family: var(--font-body); }
-body .bg-dark { background-color: var(--bg); }
-body .topnav__links .nav-link.active { padding: 0.45rem 0.9rem; border-radius: 999px; }
+body.bg-dark { background-color: var(--bg); color: var(--text); font-family: var(--font-body); }
+body section.bg-dark, body .bg-dark:not(body) { background: transparent; }
+body .topnav__links .nav-link.active { padding: 0.45rem 0.75rem; border-radius: var(--radius); }
+body .footer .brand__name em { font-style: normal; color: var(--dim); font-weight: 400; }
 
-/* ---------- Hero ---------- */
-body .project-hero {
-  padding-top: 9rem; border-top: 0;
-  background:
-    radial-gradient(circle at 15% 25%, rgba(56, 189, 248, 0.16), transparent 30rem),
-    radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.16), transparent 26rem),
-    var(--bg);
-}
-body .project-hero::before { display: none; } /* no background grid */
+
+/* ---------- Header ---------- */
+body .project-hero { padding-top: 9rem; border-top: 0; background: transparent; }
+body .project-hero::before { display: none; }
+body .project-hero > .frame { inset: 5.25rem 1.25rem 1.25rem; }
 body .project-hero h1 {
-  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em;
-  font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.02; max-width: 20ch;
+  font-family: var(--font-display); font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em;
+  font-size: clamp(2.1rem, 5.6vw, 3.9rem); line-height: 1.02; max-width: 20ch;
 }
 body .project-hero h1 + p { color: var(--muted); }
-body .project-hero nav[aria-label="Breadcrumb"] { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+body .project-hero nav[aria-label="Breadcrumb"] { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+body .project-hero nav[aria-label="Breadcrumb"] [aria-current] { color: var(--accent-2); }
 body .project-hero .flex-wrap > span {
-  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
-  border-radius: 8px; padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  border-radius: var(--radius); padding: 0.35rem 0.7rem;
 }
 body .project-hero .flex-wrap > span.bg-white\/20 {
-  background: rgba(56, 189, 248, 0.08); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.18);
-  backdrop-filter: none;
+  background: rgba(6, 18, 36, 0.7); color: var(--accent); border: 1px solid var(--line-2); backdrop-filter: none;
 }
+body .project-hero .flex-wrap > span.bg-secondary\/15 { color: var(--accent-2); background: rgba(6, 18, 36, 0.7); border-color: rgba(255, 181, 71, 0.5); }
 body .project-hero .mt-8 a {
-  background: var(--text); color: #05070b; font-weight: 600;
-  transition: background 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+  border-radius: var(--radius); background: var(--accent); color: var(--bg);
+  font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: none; transition: background 0.3s, box-shadow 0.3s;
 }
-body .project-hero .mt-8 a:hover { background: #fff; box-shadow: 0 0 40px rgba(56, 189, 248, 0.35); }
+body .project-hero .mt-8 a:hover { background: #a5f3fc; box-shadow: 0 0 32px rgba(103, 232, 249, 0.35); }
 
-/* ---------- Screenshot in a browser frame ---------- */
+/* ---------- Screenshot as a figure in a browser frame ---------- */
 body .project-shot {
-  position: relative; padding-top: 2.4rem; border-radius: var(--radius);
-  border: 1px solid var(--line-2); background: #0b0f17;
-  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.06);
+  position: relative; padding-top: 2.2rem; border-radius: var(--radius);
+  border: 1px solid var(--line-2); background: #0a1c33;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.55);
   transform-origin: center top;
 }
 body .project-shot::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 2.4rem;
+  content: ""; position: absolute; inset: 0 0 auto; height: 2.2rem; z-index: 1;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle at 20px 50%, #ff5f57 5px, transparent 5.5px),
-    radial-gradient(circle at 38px 50%, #febc2e 5px, transparent 5.5px),
-    radial-gradient(circle at 56px 50%, #28c840 5px, transparent 5.5px),
-    rgba(255, 255, 255, 0.025);
+    radial-gradient(circle at 18px 50%, transparent 3.5px, var(--accent) 4px, transparent 5px),
+    radial-gradient(circle at 34px 50%, transparent 3.5px, var(--accent) 4px, transparent 5px),
+    radial-gradient(circle at 50px 50%, transparent 3.5px, var(--accent) 4px, transparent 5px),
+    rgba(103, 232, 249, 0.04);
+}
+body .project-shot::after {
+  content: "SCREENSHOT"; position: absolute; right: 0.9rem; top: 0.55rem; z-index: 1;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--accent-2);
 }
 
-/* ---------- Content card ---------- */
+/* ---------- Content panel ---------- */
 body .project-content.bg-white {
-  background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px);
-  box-shadow: none;
+  background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius);
+  box-shadow: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
 body .project-content > div { position: relative; }
 body .project-content .border-gray-200 { border-color: var(--line); }
 body .project-content h2 {
-  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em;
+  font-family: var(--font-display); font-weight: 700; font-stretch: 110%; letter-spacing: -0.01em;
   font-size: clamp(1.4rem, 3vw, 1.85rem);
 }
 body .project-content h2 > span:first-child {
-  width: 0.7rem; height: 0.7rem; border-radius: 3px; background: var(--grad);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+  width: 0.7rem; height: 0.7rem; border-radius: 0; background: transparent;
+  border: 1.5px solid var(--accent); transform: rotate(45deg); box-shadow: 0 0 12px rgba(103, 232, 249, 0.5); flex: none; margin-left: 0.45rem; margin-right: 1rem;
 }
 body .project-content h3, body .project-content h4 { font-family: var(--font-display); }
 
 body .project-content .text-gray-800 { color: var(--text); }
-body .project-content .text-gray-700 { color: #cfd8e6; }
+body .project-content .text-gray-700 { color: #cfdcec; }
 body .project-content .text-gray-600,
 body .project-content .text-gray-500 { color: var(--muted); }
 body .project-content .bg-secondary\/10 .text-gray-600,
 body .project-content .bg-secondary\/10 .text-gray-700 { color: var(--text); }
 
 body .project-content .bg-secondary\/10 {
-  background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.14); border-radius: 12px;
+  background: transparent; border: 1px solid var(--line-2); border-left: 2px solid var(--accent-2); border-radius: var(--radius);
 }
 
-/* Tech tiles */
+/* Tech tiles: bill-of-materials cells */
 body .project-content .bg-gray-100 {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(6, 18, 36, 0.6); border: 1px solid var(--line); border-radius: var(--radius);
   transition: border-color 0.35s, background 0.35s, transform 0.45s var(--ease);
 }
-body .project-content .bg-gray-100:hover {
-  border-color: rgba(56, 189, 248, 0.35); background: var(--surface-2); transform: translateY(-4px);
-}
-body .project-content .bg-gray-100 h4 { font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem; color: var(--text); }
-body .project-content .bg-gray-100 i { transition: transform 0.45s var(--ease); }
-body .project-content .bg-gray-100:hover i { transform: translateY(-3px) scale(1.08); }
+body .project-content .bg-gray-100:hover { border-color: var(--accent); background: var(--surface-2); transform: translateY(-4px); }
+body .project-content .bg-gray-100 h4 { font-family: var(--font-mono); font-weight: 500; font-size: 0.8rem; color: var(--text); letter-spacing: 0.04em; }
 
 /* Any remaining plain white surfaces / light text helpers */
 body .project-content .bg-white:not(.project-content) { background: var(--surface-2); }
@@ -100,27 +99,27 @@ body .project-content .text-gray-400 { color: var(--muted); }
 body .project-content a:not(.btn) { color: var(--accent); }
 
 /* ---------- Next case study ---------- */
-.next-case-wrap { padding: 2rem 0 6rem; }
+.next-case-wrap { padding: 2rem 0 6rem; position: relative; z-index: 2; }
 .next-case {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   max-width: 56rem; margin-inline: auto; padding: clamp(1.75rem, 4vw, 2.75rem);
-  border-radius: calc(var(--radius) + 4px); border: 1px solid var(--line); background: var(--surface);
-  overflow: hidden; transition: border-color 0.4s, background 0.4s;
+  border: 1px solid var(--line-2); background: var(--panel); border-radius: var(--radius);
+  overflow: hidden; transition: border-color 0.4s;
 }
 .next-case::before {
   content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 0.5s;
-  background: radial-gradient(600px circle at var(--mx, 80%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 60%);
+  background: radial-gradient(600px circle at var(--mx, 80%) var(--my, 50%), rgba(103, 232, 249, 0.14), transparent 60%);
 }
-.next-case:hover { border-color: rgba(56, 189, 248, 0.35); background: var(--surface-2); }
+.next-case:hover { border-color: var(--accent); }
 .next-case:hover::before { opacity: 1; }
 .next-case > * { position: relative; z-index: 1; }
-.next-case small { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.next-case strong { display: block; font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+.next-case small { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-2); margin-bottom: 0.5rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.next-case strong { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: clamp(1.4rem, 4vw, 2.4rem); line-height: 1.1; }
 .next-case__arrow {
-  display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%;
-  border: 1px solid var(--line-2); color: var(--accent); transition: transform 0.5s var(--ease), background 0.4s, color 0.4s;
+  display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem;
+  border: 1px solid var(--line-2); color: var(--accent); transition: background 0.4s, color 0.4s;
 }
-.next-case:hover .next-case__arrow { transform: translateX(6px) rotate(-45deg); background: var(--accent); color: #05070b; }
+.next-case:hover .next-case__arrow { transform: translateX(6px); background: var(--accent); color: var(--bg); transition: transform 0.5s var(--ease), background 0.4s, color 0.4s; }
 
 /* Touch: comfortable breadcrumb tap targets */
 @media (pointer: coarse) {
@@ -130,3 +129,6 @@ body .project-content a:not(.btn) { color: var(--accent); }
 /* Animated title: split into words (never break mid-word) and characters */
 body .project-hero h1 .word { display: inline-block; white-space: nowrap; }
 body .project-hero h1 .char { display: inline-block; will-change: transform; }
+
+/* Case-page sections sit outside <main>: lift them above the fixed 3D canvas */
+body > header.project-hero, body > section { position: relative; z-index: 2; }

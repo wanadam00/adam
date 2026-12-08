@@ -29,6 +29,38 @@
     navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${current}`));
   };
 
+  // Transmittal number on the contact form: today's month + day
+  const tn = $("[data-transmittal]");
+  if (tn) { const d = new Date(); tn.textContent = String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); }
+
+  // Profile card: click / tap (or the flip buttons) turns it over
+  const card = $(".idcard");
+  if (card) {
+    const front = $(".idcard__face--front", card);
+    const back = $(".idcard__face--back", card);
+    const flip = () => {
+      const flipped = card.classList.toggle("is-flipped");
+      front.inert = flipped;
+      back.inert = !flipped;
+      // Keep keyboard focus on the visible side
+      if (card.contains(document.activeElement)) $(".idcard__flip", flipped ? back : front).focus({ preventScroll: true });
+    };
+    card.addEventListener("click", (e) => { if (!e.target.closest("a")) flip(); });
+    // A small "peek" the first time the card comes into view hints that it flips
+    if (root.classList.contains("motion") && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => {
+          if (card.classList.contains("is-flipped")) return;
+          card.classList.add("peek");
+          card.addEventListener("animationend", () => card.classList.remove("peek"), { once: true });
+        }, 900);
+      }, { threshold: 0.6 });
+      io.observe(card);
+    }
+  }
+
   // Copy email
   $$("[data-copy]").forEach((btn) => {
     const state = $(".contact-card__state", btn);
@@ -224,29 +256,38 @@
     });
   });
 
-  // Scroll progress + nav hide/show + active link
+  // Scroll progress + active link (top nav stays fixed in view)
   const progress = $(".scroll-progress span");
-  const topnav = $(".topnav");
-  let lastY = 0;
+  // Drafting ruler (desktop): marker follows scroll %, label shows the current sheet
+  const rulerMarker = $(".ruler__marker");
+  const rulerPct = $(".ruler__pct");
+  const rulerSheet = $(".ruler__sheet");
+  const sheets = $$("[data-sheet]");
+  let lastSheet = "";
+  const updateRuler = (ratio) => {
+    if (!rulerMarker || !rulerMarker.offsetParent) return;
+    rulerMarker.style.setProperty("--ruler-y", `${Math.round(ratio * (window.innerHeight - 24)) + 12}px`);
+    rulerPct.textContent = String(Math.round(ratio * 100)).padStart(3, "0");
+    rulerMarker.classList.toggle("is-low", ratio > 0.55);
+    const probe = window.scrollY + window.innerHeight * 0.4;
+    let name = sheets[0]?.dataset.sheet || "";
+    sheets.forEach((s) => { if (s.offsetTop <= probe) name = s.dataset.sheet; });
+    if (name !== lastSheet) { lastSheet = name; rulerSheet.textContent = name; }
+  };
+
   const onScroll = () => {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    if (topnav) topnav.classList.toggle("is-hidden", y > lastY && y > 300);
-    lastY = y;
+    const ratio = max > 0 ? Math.min(1, y / max) : 0;
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+    updateRuler(ratio);
     setActive();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Cursor glow
   if (finePointer) {
-    const glow = $(".cursor-glow");
-    const gx = gsap.quickTo(glow, "x", { duration: 0.6, ease: "power3" });
-    const gy = gsap.quickTo(glow, "y", { duration: 0.6, ease: "power3" });
-    window.addEventListener("pointermove", (e) => { glow.classList.add("is-on"); gx(e.clientX); gy(e.clientY); }, { passive: true });
-    document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
-
-    // Custom cursor: dot follows instantly, bracket frame trails behind
+    // Custom cursor: a blinking code caret that follows instantly; on links
+    // it becomes a </> tag, on labelled targets a <Label /> tag (trails behind)
     const cursor = $(".cursor");
     const dot = $(".cursor-dot");
     const label = $(".cursor__label");
@@ -256,11 +297,19 @@
       const cy = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3" });
       const dx = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3" });
       const dy = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3" });
-      const setVisible = (on) => { cursor.classList.toggle("is-visible", on); dot.classList.toggle("is-visible", on); };
+      const setVisible = (on) => {
+        cursor.classList.toggle("is-visible", on);
+        dot.classList.toggle("is-visible", on);
+      };
 
+      let idleTimer;
       window.addEventListener("pointermove", (e) => {
         setVisible(true);
         cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY);
+        // caret stays solid while moving, blinks again once the mouse rests
+        dot.classList.add("is-moving");
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => dot.classList.remove("is-moving"), 450);
       }, { passive: true });
       document.documentElement.addEventListener("pointerleave", () => setVisible(false));
       window.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
@@ -284,7 +333,7 @@
 
       // "copy()" → "copied ✓" feedback
       $$("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
-        label.textContent = "copied ✓";
+        label.textContent = "Copied!";
         label.dataset.locked = "1";
         setTimeout(() => { delete label.dataset.locked; label.textContent = btn.dataset.cursorLabel || ""; }, 1600);
       }));
@@ -399,14 +448,14 @@
   const playHero = () => {
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     tl.from(".hero__title .char", { yPercent: 115, rotate: 8, duration: 1.2, stagger: 0.035 })
-      .from(".hero__title .whole", { yPercent: 115, skewY: 6, duration: 1.3 }, 0.3)
-      .to(".hero-in", { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.35)
-      .from(".chip--float", { scale: 0, opacity: 0, duration: 0.8, stagger: 0.08, ease: "back.out(2)" }, 0.9)
+      .to(".hero-in", { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.35)
+      .to(".dim__line", { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.6)
+      .from(".callout", { x: 40, duration: 1, stagger: 0.12 }, 0.9)
       .add(() => { typeTerminal(); startRotator(); }, 0.9);
 
     // Parallax out on scroll
     gsap.to(".hero__copy", { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(".hero__visual", { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".callouts, .hero > .titleblock", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "60% top", scrub: true } });
   };
 
   // Preloader
@@ -418,7 +467,7 @@
     gsap.timeline({ onComplete: resolve })
       .to(o, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => { count.textContent = Math.round(o.v); } })
       .to(".preloader__bar span", { width: "100%", duration: 1.3, ease: "power2.inOut" }, 0)
-      .to(".preloader__inner, .preloader__bar", { y: -30, opacity: 0, duration: 0.4, ease: "power2.in" })
+      .to(".preloader__label, .preloader__bar, .preloader__sub", { y: -30, opacity: 0, duration: 0.4, stagger: 0.05, ease: "power2.in" })
       .to(pre, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "-=0.1")
       .add(() => { root.classList.remove("is-loading"); pre.remove(); });
   });
@@ -447,8 +496,8 @@
     if (tl) {
       gsap.to(".timeline__fill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: tl, start: "top 65%", end: "bottom 65%", scrub: 0.6 } });
       $$(".tl-item__dot").forEach((dot) => {
-        gsap.fromTo(dot, { scale: 0.6, backgroundColor: "#06080d" }, {
-          scale: 1.15, backgroundColor: "#38bdf8", duration: 0.5, ease: "back.out(3)",
+        gsap.fromTo(dot, { scale: 0.6, backgroundColor: "#061224" }, {
+          scale: 1.15, backgroundColor: "#67e8f9", duration: 0.5, ease: "back.out(3)",
           scrollTrigger: { trigger: dot, start: "top 65%", toggleActions: "play none none reverse" },
         });
       });
@@ -459,8 +508,8 @@
       const media = $(".feature__media", f);
       const browser = $(".browser", f);
       const img = $(".browser__screen img", f);
-      gsap.fromTo(media, { clipPath: "inset(12% 12% 12% 12% round 24px)", opacity: 0.3 }, {
-        clipPath: "inset(0% 0% 0% 0% round 18px)", opacity: 1, ease: "none",
+      gsap.fromTo(media, { clipPath: "inset(12% 12% 12% 12%)", opacity: 0.3 }, {
+        clipPath: "inset(0% 0% 0% 0%)", opacity: 1, ease: "none",
         scrollTrigger: { trigger: f, start: "top 90%", end: "top 35%", scrub: 0.8 },
       });
       gsap.fromTo(browser, { rotationX: 14, y: 60 }, {
@@ -480,23 +529,27 @@
 
     if (!isHome) return;
 
-    // Editor slight rotation while scrolling
-    gsap.fromTo(".editor", { rotationY: -10, rotationX: 6, transformPerspective: 1400 }, {
-      rotationY: 0, rotationX: 0, ease: "none",
-      scrollTrigger: { trigger: ".about", start: "top 85%", end: "center center", scrub: 0.8 },
+    // Sheet numbers drift against the scroll (outlined "02", "03", …)
+    $$(".sheet-head__no").forEach((n) => {
+      gsap.fromTo(n, { y: 30 }, { y: -30, ease: "none", scrollTrigger: { trigger: n, start: "top bottom", end: "bottom top", scrub: true } });
     });
 
-    // Marquee skew with scroll velocity
-    const marquees = $$(".marquee");
-    const skew = gsap.quickTo(marquees, "skewX", { duration: 0.5, ease: "power3" });
-    ScrollTrigger.create({
-      trigger: ".stack", start: "top bottom", end: "bottom top",
-      onUpdate: (self) => skew(gsap.utils.clamp(-12, 12, self.getVelocity() / -250)),
+    // Personnel ID card swings into place
+    if ($(".idcard")) {
+      gsap.fromTo(".idcard", { rotationY: -28, rotationX: 8, transformPerspective: 1400 }, {
+        rotationY: 0, rotationX: 0, ease: "none",
+        scrollTrigger: { trigger: ".about", start: "top 85%", end: "center center", scrub: 0.8 },
+      });
+    }
+
+    // Spec rows: dotted leaders draw across
+    $$(".spec").forEach((row) => {
+      gsap.fromTo(row, { "--lead": 0 }, { "--lead": 1, duration: 1.2, ease: "power2.out", scrollTrigger: { trigger: row, start: "top 92%", once: true } });
     });
 
-    // Contact title words
-    gsap.fromTo(".contact__title", { letterSpacing: "0.02em" }, {
-      letterSpacing: "-0.045em", ease: "none",
+    // Contact title tracking tightens as it arrives
+    gsap.fromTo(".contact__title", { letterSpacing: "0.06em" }, {
+      letterSpacing: "-0.015em", ease: "none",
       scrollTrigger: { trigger: ".contact__title", start: "top 95%", end: "top 45%", scrub: true },
     });
   };
@@ -506,9 +559,7 @@
   function prepareCase() {
     const hero = $(".project-hero");
     if (hero) {
-      hero.insertAdjacentHTML("afterbegin",
-        '<canvas class="hero__canvas" aria-hidden="true"></canvas>' +
-        '<div class="orb orb--a" aria-hidden="true"></div><div class="orb orb--b" aria-hidden="true"></div>');
+      hero.insertAdjacentHTML("afterbegin", '<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
     }
     const h1 = $(".project-hero h1");
     if (h1) {
@@ -530,7 +581,7 @@
       });
     }
     const live = $(".project-hero .mt-8 a");
-    if (live) { live.classList.add("magnetic"); live.dataset.cursorLabel = "visit()"; }
+    if (live) { live.classList.add("magnetic"); live.dataset.cursorLabel = "Visit site"; }
     const shot = $(".project-shot");
     if (shot && shot.parentElement) shot.parentElement.classList.add("tilt");
   }
@@ -564,7 +615,7 @@
     // Section headings: wipe in from the left, marker pops
     $$(".project-content h2").forEach((h2) => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: h2, start: "top 88%", once: true } });
-      tl.fromTo(h2, { clipPath: "inset(0 100% 0 0)", x: -24 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 1.1, ease: "expo.out" });
+      tl.fromTo(h2, { clipPath: "inset(0 100% 0 0)", x: -24 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 1.1, ease: "expo.out", clearProps: "clipPath" });
       const dot = h2.querySelector("span");
       if (dot) tl.from(dot, { scale: 0, rotation: -180, duration: 0.7, ease: "back.out(3)" }, 0.15);
     });
@@ -609,8 +660,13 @@
     // Next case study: title rises, glow follows the pointer
     const next = $(".next-case");
     if (next) {
-      gsap.from(next.querySelectorAll("small, strong, .next-case__arrow"), {
+      gsap.from(next.querySelectorAll("small, strong"), {
         y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: "expo.out",
+        scrollTrigger: { trigger: next, start: "top 90%", once: true },
+      });
+      // The arrow also has a CSS hover transform: hand control back to CSS when done
+      gsap.from(".next-case__arrow", {
+        scale: 0.4, opacity: 0, duration: 0.8, delay: 0.25, ease: "back.out(2)", clearProps: "transform,opacity",
         scrollTrigger: { trigger: next, start: "top 90%", once: true },
       });
       if (finePointer) {
